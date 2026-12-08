@@ -1,0 +1,28 @@
+{% comment %} the site menu, shared by the normal header and the homepage chamber hero {% endcomment %}
+{% assign pages = site.pages
+  | where_exp: "page", "page.nav"
+  | sort: "nav.order"
+%}
+{% comment %} mark the page you are on (team member profiles count as Team) {% endcomment %}
+{% for item in pages %}
+  {% if item.nav %}
+    {% assign current = false %}
+    {% if page.url == item.dir %}
+      {% assign current = true %}
+    {% elsif item.dir != "/" %}
+      {% assign start = page.url | slice: 0, item.dir.size %}
+      {% if start == item.dir %}{% assign current = true %}{% endif %}
+      {% if page.collection == "members" and item.dir == "/team/" %}{% assign current = true %}{% endif %}
+    {% endif %}
+    <a href="{{ item.dir | relative_url | uri_escape }}"{% if current %} aria-current="page"{% endif %}>
+      {{ item.title }}
+    </a>
+  {% endif %}
+{% endfor %}
+<a
+  href="https://members.iris-lab.org"
+  target="_blank"
+  rel="noopener nofollow"
+>
+  <i class="fa-solid fa-lock"></i>&nbsp;Members
+</a>
