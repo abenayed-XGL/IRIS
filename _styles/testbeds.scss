@@ -1,0 +1,69 @@
+---
+---
+
+/* Research page: photos of our testbeds, in black and white; colour returns on hover */
+.testbeds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 24px;
+  margin: 30px 0 10px;
+}
+
+.testbeds figure {
+  margin: 0;
+}
+
+.testbeds .wide {
+  grid-column: 1 / -1;
+}
+
+.testbeds img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--rounded);
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.6s ease;
+}
+
+.testbeds .wide img {
+  aspect-ratio: 21 / 9;
+}
+
+.testbeds figure:hover img {
+  filter: none;
+}
+
+.testbeds figcaption {
+  margin-top: 14px;
+  text-align: left;
+}
+
+.testbeds figcaption b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--heading);
+  font-weight: var(--semi-bold);
+  font-size: var(--large);
+}
+
+.testbeds figcaption span {
+  color: var(--dark-gray);
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .testbeds {
+    grid-template-columns: 1fr;
+  }
+  .testbeds .wide img {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testbeds img {
+    transition: none;
+  }
+}

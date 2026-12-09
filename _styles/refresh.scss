@@ -159,8 +159,8 @@ header:not([data-big]) .title-text {
   white-space: nowrap;
 }
 
-/* narrower screens: "IRIS Lab · HKUST" instead of the full name, so the menu stays on one row */
-@media (max-width: 1520px) {
+/* narrower screens: "IRIS Lab · HKUST" instead of the full name */
+@media (max-width: 1150px) {
   header:not([data-big]) .title-full {
     display: none;
   }

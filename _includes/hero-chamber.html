@@ -1,9 +1,11 @@
 {% comment %}
   Homepage hero: the IRIS anechoic chamber in black and white, with the lab name and mission line.
-  Used when a page sets "hero: chamber" in its front matter. Styles in _styles/hero-chamber.scss.
+  Used when a page sets "hero: chamber" in its front matter. Styles in _styles/hero-chamber.scss;
+  _scripts/hero-chamber.js moves the photo a little slower than the page as you scroll.
 {% endcomment %}
 {% assign photo = page.hero-image | default: "images/chamber-bw.jpg" | relative_url %}
-<section class="cine" style="--photo: url('{{ photo | uri_escape }}')">
+<section class="cine">
+  <div class="cine-photo" style="--photo: url('{{ photo | uri_escape }}')" aria-hidden="true"></div>
   <div class="copy">
     <h1>{{ site.title }}</h1>
     {% if page.hero-text %}<p>{{ page.hero-text }}</p>{% endif %}
