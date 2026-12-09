@@ -3,7 +3,7 @@ title: Home
 nav:
   order: 0
 hero: chamber
-hero-text: Physical-layer technologies for next-generation wireless and satellite communications, at HKUST.
+hero-text: Physical-layer technologies for next-generation wireless and satellite communications
 ---
 
 ## Our Mission

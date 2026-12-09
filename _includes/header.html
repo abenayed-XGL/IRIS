@@ -1,6 +1,3 @@
-{% if page.hero == "chamber" %}
-  {% include hero-chamber.html %}
-{% else %}
 {% assign image = page.header | default: site.header %}
 {% assign dark = page.header-dark | is_nil: site.header-dark | is_nil: true %}
 
@@ -15,7 +12,7 @@
   {% if dark == true or dark == false %}
     data-dark="{{ dark }}"
   {% endif %}
-  {% if page.url == "/" %}
+  {% if page.url == "/" and page.hero == nil %}
     data-big
   {% endif %}
 >
@@ -44,7 +41,37 @@
   <input class="nav-toggle" type="checkbox" aria-label="Menu">
 
   <nav>
-    {% include nav-links.html %}
+    {% assign pages = site.pages
+      | where_exp: "page", "page.nav"
+      | sort: "nav.order"
+    %}
+    {% comment %} mark the page you are on (team member profiles count as Team) {% endcomment %}
+    {% for item in pages %}
+      {% if item.nav %}
+        {% assign current = false %}
+        {% if page.url == item.dir %}
+          {% assign current = true %}
+        {% elsif item.dir != "/" %}
+          {% assign start = page.url | slice: 0, item.dir.size %}
+          {% if start == item.dir %}{% assign current = true %}{% endif %}
+          {% if page.collection == "members" and item.dir == "/team/" %}{% assign current = true %}{% endif %}
+        {% endif %}
+        <a href="{{ item.dir | relative_url | uri_escape }}"{% if current %} aria-current="page"{% endif %}>
+          {{ item.title }}
+        </a>
+      {% endif %}
+    {% endfor %}
+    <a
+      href="https://members.iris-lab.org"
+      target="_blank"
+      rel="noopener nofollow"
+    >
+      <i class="fa-solid fa-lock"></i>&nbsp;Members
+    </a>
   </nav>
 </header>
+
+{% comment %} homepage: the same header as every other page, then the chamber hero {% endcomment %}
+{% if page.hero == "chamber" %}
+  {% include hero-chamber.html %}
 {% endif %}
