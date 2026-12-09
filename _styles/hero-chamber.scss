@@ -1,7 +1,7 @@
 ---
 ---
 
-/* homepage hero: the anechoic chamber with a wave from antenna to probe (see _includes/hero-chamber.html) */
+/* homepage hero: the anechoic chamber with a soft light passing across it (see _includes/hero-chamber.html) */
 .cine {
   position: relative;
   height: max(560px, calc(100svh - 80px));
@@ -35,15 +35,25 @@
   padding: 0 24px;
 }
 .cine h1 {
-  margin: 0 auto;
-  max-width: 19em;
+  margin: 0 auto 18px;
+  max-width: 15em;
   font-family: var(--title);
-  font-weight: var(--regular);
-  font-size: clamp(26px, 3.3vw, 46px);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: var(--semi-bold, 500);
+  font-size: clamp(32px, 4.2vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
   text-transform: none;
   text-wrap: balance;
   color: #fff;
   text-shadow: 0 1px 16px rgba(10, 10, 14, 0.7);
+}
+.cine .copy p {
+  margin: 0 auto;
+  text-align: center;
+  max-width: 30em;
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.45;
+  text-wrap: balance;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 12px rgba(10, 10, 14, 0.7);
 }

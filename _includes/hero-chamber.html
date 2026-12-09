@@ -1,12 +1,13 @@
 {% comment %}
-  Homepage hero: the IRIS anechoic chamber with a live simulation of the field radiated by the panel
-  antenna. Used when a page sets "hero: chamber" in its front matter; drawn by _scripts/hero-beam.js.
+  Homepage hero: the IRIS anechoic chamber in black and white, with a soft light passing across it.
+  Used when a page sets "hero: chamber" in its front matter; drawn by _scripts/hero-chamber.js.
   Without WebGL, the photo is shown on its own.
 {% endcomment %}
 {% assign photo = page.hero-image | default: "images/chamber.jpg" | relative_url %}
 <section class="cine" style="--photo: url('{{ photo | uri_escape }}')">
   <canvas data-src="{{ photo }}" aria-hidden="true"></canvas>
-  {% if page.hero-text %}
-    <div class="copy"><h1>{{ page.hero-text }}</h1></div>
-  {% endif %}
+  <div class="copy">
+    <h1>{{ site.title }}</h1>
+    {% if page.hero-text %}<p>{{ page.hero-text }}</p>{% endif %}
+  </div>
 </section>
