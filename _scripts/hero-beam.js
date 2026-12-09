@@ -1,16 +1,10 @@
 /*
   Homepage hero (see _includes/hero-chamber.html).
 
-  A live simulation of the field radiated by the panel antenna in the chamber photo, drawn on the GPU.
-  A linear array of N elements lies along the face of the panel. Each element is fed with the phase that
-  focuses the array on a point near the probe (near-field focusing), so the summed field converges on
-  that point. The focus sweeps slowly in elevation and the probe lights up when the focus lands on it.
-
-  Every pixel shows the photo, darkened, plus:
-    - the absorbers lit in proportion to the field intensity |E|^2,
-    - the wavefronts of Re{E e^(-jwt)} travelling toward the focus.
-
-  Coordinates are photo pixels (the photo file is 2000 x 1500).
+  The chamber photo in black and white, in the charcoal and silver of the site's wave banner, with the
+  banner's silk-like wave travelling from the face of the panel antenna to the probe on the tripod.
+  The strands converge on the probe, the absorbers along the path catch a little light, and the probe
+  glows softly. Drawn on the GPU; coordinates are photo pixels (the photo file is 2000 x 1500).
   Without WebGL the section keeps its CSS background (the photo). Reduced motion draws one still frame.
 */
 document.addEventListener("DOMContentLoaded", function () {
@@ -20,62 +14,52 @@ document.addEventListener("DOMContentLoaded", function () {
   var gl = cv.getContext("webgl", { antialias: false, alpha: false });
   if (!gl) return;
 
-  var A = [715, 590], B = [819, 1165]; // ends of the array, along the face of the panel
-  var PROBE = [1862, 866]; // probe antenna on the tripod
-  var LAMBDA = 56, OMEGA = 5.0; // wavelength (photo px) and animation speed (rad/s)
+  var S = [812, 872]; // face of the panel antenna, where the wave leaves
+  var P = [1862, 866]; // probe antenna on the tripod, where it arrives
 
   var VS = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }";
   var FS = [
     "precision highp float;",
     "uniform sampler2D uTex; uniform vec2 uRes; uniform float uDpr; uniform vec2 uO; uniform float uSc;",
-    "uniform vec2 uA; uniform vec2 uB; uniform vec2 uFocus; uniform vec2 uProbe;",
-    "uniform float uK; uniform float uT; uniform float uW; uniform float uAlign;",
-    "const int N = 24;",
+    "uniform vec2 uS; uniform vec2 uP; uniform float uT;",
+    "float strand(float v, float y, float w) { float d = (v - y) / w; return exp(-d * d); }",
     "void main(){",
     "  vec2 css = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;",
     "  vec2 scr = css / (uRes / uDpr);",
     "  vec2 p = (css - uO) / uSc;",
     "  vec3 ph = texture2D(uTex, clamp(p / vec2(2000.0, 1500.0), 0.0, 1.0)).rgb;",
-    // the room, graded dark and cool, quieter at the top (text) and on the left (rack)
-    "  float l = dot(ph, vec3(0.299, 0.587, 0.114));",
-    "  vec3 col = mix(vec3(l), ph, 0.85);",
-    "  col = ((col - 0.5) * 1.08 + 0.5) * 0.5;",
-    "  col = mix(col, vec3(0.031, 0.118, 0.235), 0.3);",
-    "  vec3 navy = vec3(0.016, 0.043, 0.082);",
-    "  float v = scr.y < 0.42 ? mix(0.88, 0.25, scr.y / 0.42) : (scr.y < 0.8 ? mix(0.25, 0.2, (scr.y - 0.42) / 0.38) : mix(0.2, 0.9, (scr.y - 0.8) / 0.2));",
-    "  col = mix(col, navy, v);",
-    "  col = mix(col, navy, 0.75 * clamp(1.0 - scr.x / 0.24, 0.0, 1.0));",
-    // field of the array, focused on uFocus
-    "  vec2 t = uB - uA; vec2 tn = normalize(t); vec2 n = vec2(-tn.y, tn.x);",
-    "  vec2 C = 0.5 * (uA + uB); if (dot(uProbe - C, n) < 0.0) n = -n;",
-    "  float re = 0.0, im = 0.0, ws = 0.0;",
-    "  for (int i = 0; i < N; i++) {",
-    "    float s = (float(i) + 0.5) / float(N);",
-    "    vec2 q = uA + t * s;",
-    "    float w = 0.3 + 0.7 * sin(3.14159 * s) * sin(3.14159 * s);",
-    "    float f = uK * (length(p - q) - length(uFocus - q));",
-    "    re += w * cos(f); im += w * sin(f); ws += w;",
+    // black and white, in the charcoal and silver of the wave banner
+    "  float l = pow(dot(ph, vec3(0.299, 0.587, 0.114)), 1.2);",
+    "  vec3 col = vec3(0.075, 0.078, 0.09) + vec3(0.53, 0.54, 0.575) * l;",
+    "  vec3 ink = vec3(0.07, 0.072, 0.084);",
+    "  float v = scr.y < 0.42 ? mix(0.86, 0.3, scr.y / 0.42) : (scr.y < 0.8 ? mix(0.3, 0.25, (scr.y - 0.42) / 0.38) : mix(0.25, 0.9, (scr.y - 0.8) / 0.2));",
+    "  col = mix(col, ink, v);",
+    "  col = mix(col, ink, 0.7 * clamp(1.0 - scr.x / 0.24, 0.0, 1.0));",
+    "  vec2 c = scr - vec2(0.56, 0.62); col += vec3(0.05, 0.05, 0.056) * exp(-dot(c, c) / 0.08);",
+    // a frame along the path from antenna to probe: u from 0 to 1 along it, w across it
+    "  vec2 d = uP - uS; float L = length(d); vec2 e = d / L; vec2 nrm = vec2(-e.y, e.x);",
+    "  float u = dot(p - uS, e) / L; float w = dot(p - uS, nrm);",
+    "  float env = mix(115.0, 9.0, smoothstep(0.0, 1.0, u));",
+    "  float fade = smoothstep(0.0, 0.1, u) * (1.0 - smoothstep(0.97, 1.03, u));",
+    "  float px = 1.0 / uSc;",
+    // silk-like strands, as in the banner, travelling from the antenna and converging on the probe
+    "  float lines = 0.0, glow = 0.0, fill = 0.0, prev = 0.0;",
+    "  for (int j = 0; j < 5; j++) {",
+    "    float f = float(j);",
+    "    float amp = (0.45 + 0.55 * fract(0.37 + f * 0.61)) * env;",
+    "    float y = amp * sin(6.2832 * (1.15 + 0.22 * f) * u - uT * (0.6 + 0.08 * f) + f * 1.9);",
+    "    lines += strand(w, y, 1.0 * px * (1.0 + 0.6 * (1.0 - u)));",
+    "    glow += strand(w, y, 10.0 * px);",
+    "    if (j > 0) fill += smoothstep(min(prev, y) - px, min(prev, y) + px, w) * (1.0 - smoothstep(max(prev, y) - px, max(prev, y) + px, w));",
+    "    prev = y;",
     "  }",
-    "  float af = sqrt(re * re + im * im) / ws;",
-    "  float R = length(p - C);",
-    "  float mask = smoothstep(-5.0, 70.0, dot(p - C, n)) * smoothstep(1700.0, 1150.0, R);",
-    "  float I = pow(af, 0.9) * mask;",
-    // absorbers lit by the field, a little haze, and the wavefronts
-    "  vec3 lit = ph * 1.35; lit = mix(vec3(dot(lit, vec3(0.299, 0.587, 0.114))), lit, 1.25) + vec3(0.04, 0.12, 0.26);",
-    "  col += lit * I * 0.7;",
-    "  col += vec3(0.16, 0.45, 1.0) * I * 0.22;",
-    "  float crest = pow(0.5 + 0.5 * cos(atan(im, re) - uT * uW), 6.0);",
-    "  col += vec3(0.78, 0.93, 1.0) * crest * pow(af, 1.6) * mask * 0.32;",
-    // dust in the air, visible only where the field is strong
-    "  vec2 cell = floor(p / 11.0);",
-    "  float h = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);",
-    "  if (h > 0.975) {",
-    "    vec2 cp = (cell + 0.5 + 0.3 * vec2(sin(h * 40.0 + uT * 0.3), cos(h * 70.0 + uT * 0.25))) * 11.0;",
-    "    col += vec3(0.85, 0.95, 1.0) * smoothstep(1.8, 0.0, length(p - cp)) * I * (0.6 + 0.4 * sin(uT * 2.0 + h * 90.0)) * 1.3;",
-    "  }",
-    // the probe glows when the focus is on it
-    "  float d = length(p - uProbe);",
-    "  col += vec3(0.75, 0.9, 1.0) * exp(-d * d / 7200.0) * uAlign * 0.85;",
+    // the absorbers along the path catch a little of the light
+    "  float beam = exp(-pow(w / (env * 1.3 + 24.0), 2.0)) * fade;",
+    "  col += vec3(0.86, 0.88, 0.94) * (0.3 + 0.7 * dot(ph, vec3(0.299, 0.587, 0.114))) * beam * 0.2;",
+    "  col += vec3(0.95, 0.96, 1.0) * (lines * 0.6 + glow * 0.14 + fill * 0.07) * fade;",
+    // the probe glows softly as the wave arrives
+    "  float dp = length(p - uP);",
+    "  col += vec3(0.95, 0.96, 1.0) * exp(-dp * dp / 6000.0) * (0.5 + 0.12 * sin(uT * 1.3));",
     "  gl_FragColor = vec4(col, 1.0);",
     "}"
   ].join("\n");
@@ -103,14 +87,11 @@ document.addEventListener("DOMContentLoaded", function () {
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
   var U = {};
-  ["uTex", "uRes", "uDpr", "uO", "uSc", "uA", "uB", "uFocus", "uProbe", "uK", "uT", "uW", "uAlign"].forEach(function (k) {
+  ["uTex", "uRes", "uDpr", "uO", "uSc", "uS", "uP", "uT"].forEach(function (k) {
     U[k] = gl.getUniformLocation(prog, k);
   });
-  gl.uniform2fv(U.uA, A);
-  gl.uniform2fv(U.uB, B);
-  gl.uniform2fv(U.uProbe, PROBE);
-  gl.uniform1f(U.uK, (2 * Math.PI) / LAMBDA);
-  gl.uniform1f(U.uW, OMEGA);
+  gl.uniform2fv(U.uS, S);
+  gl.uniform2fv(U.uP, P);
   gl.uniform1i(U.uTex, 0);
 
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -137,10 +118,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function draw(ms) {
-    // the focus sweeps in elevation and rests on the probe at the middle of each sweep
-    var s = Math.sin(ms / 3400), off = 170 * s * s * s;
-    gl.uniform2f(U.uFocus, PROBE[0], PROBE[1] + off);
-    gl.uniform1f(U.uAlign, Math.exp(-(off * off) / (2 * 22 * 22)));
     gl.uniform1f(U.uT, ms / 1000);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -152,7 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function start() {
     if (!ready) return;
-    if (still) { draw(0); return; }
+    if (still) { draw(4000); return; }
     if (!running && visible) { running = true; requestAnimationFrame(loop); }
   }
 
@@ -172,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
   img.src = cv.dataset.src;
 
-  window.addEventListener("resize", function () { size(); if (still && ready) draw(0); });
+  window.addEventListener("resize", function () { size(); if (still && ready) draw(4000); });
   // stop drawing while the hero is scrolled out of view
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; start(); }).observe(host);

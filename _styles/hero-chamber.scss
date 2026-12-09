@@ -1,13 +1,14 @@
 ---
 ---
 
-/* homepage hero: the anechoic chamber with a simulated antenna field (see _includes/hero-chamber.html) */
+/* homepage hero: the anechoic chamber with a wave from antenna to probe (see _includes/hero-chamber.html) */
 .cine {
   position: relative;
   height: max(560px, calc(100svh - 80px));
   overflow: hidden;
   isolation: isolate;
-  background: #040b15 var(--photo) 50% 58% / cover no-repeat;
+  background: #16171b var(--photo) 50% 58% / cover no-repeat;
+  background-blend-mode: luminosity;
   color: #fff;
   text-align: center;
 }
@@ -16,7 +17,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: linear-gradient(rgba(4, 11, 21, 0.85), rgba(4, 11, 21, 0.4) 45%, rgba(4, 11, 21, 0.85));
+  background: linear-gradient(rgba(18, 18, 22, 0.85), rgba(18, 18, 22, 0.4) 45%, rgba(18, 18, 22, 0.85));
 }
 .cine canvas {
   position: absolute;
@@ -44,5 +45,5 @@
   text-transform: none;
   text-wrap: balance;
   color: #fff;
-  text-shadow: 0 1px 16px rgba(4, 12, 24, 0.7);
+  text-shadow: 0 1px 16px rgba(10, 10, 14, 0.7);
 }
