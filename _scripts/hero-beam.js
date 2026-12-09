@@ -2,7 +2,7 @@
   Homepage hero beam (see _includes/hero-chamber.html).
   Draws the chamber photo darkened, then a steered antenna beam that lights the absorbers it passes,
   dust catching the light, wavefronts, and a glow at the probe when the beam points at it.
-  Coordinates are in the photo's own pixels (2000 x 1500); the photo is drawn at 1800 x 1350 scaled up.
+  Coordinates are in the photo's own pixels (2000 x 1500); the photo file is 2000 x 1500.
   Stays still for visitors who ask for reduced motion.
 */
 document.addEventListener("DOMContentLoaded", function() {
@@ -10,14 +10,14 @@ document.addEventListener("DOMContentLoaded", function() {
   var ctx=cv.getContext('2d'), img=new Image(); img.src=cv.dataset.src;
   var base=document.createElement('canvas'), lit=document.createElement('canvas'), m=document.createElement('canvas');
   var bx=base.getContext('2d'), lx=lit.getContext('2d'), mx=m.getContext('2d');
-  var SX=858, SY=780, TX=1838, TY=850, TH=Math.atan2(TY-SY,TX-SX);
+  var SX=812, SY=872, TX=1862, TY=866, TH=Math.atan2(TY-SY,TX-SX);
   var W,H,dpr,sc,ox,oy,motes=[], still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   for(var i=0;i<140;i++){var ang=TH+(Math.random()-.5)*.62, d=120+Math.random()*1150;motes.push({x:SX+d*Math.cos(ang),y:SY+d*Math.sin(ang),r:.6+Math.random()*1.6,v:.04+Math.random()*.1,p:Math.random()*6.28});}
   function size(){
     dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;
     [cv,base,lit].forEach(function(c){c.width=W*dpr;c.height=H*dpr;}); m.width=Math.ceil(W*dpr/2);m.height=Math.ceil(H*dpr/2);
     var phone=W/H<1; sc=Math.max(W/(phone?1300:1720),H/1500);
-    var fx=phone?1080:1200, fy=phone?800:700, px=W*.5, py=H*(phone?.62:.56);
+    var fx=phone?950:1150, fy=phone?870:760, px=W*.5, py=H*(phone?.62:.56);
     ox=Math.min(0,Math.max(W-2000*sc,px-fx*sc)); oy=Math.min(0,Math.max(H-1500*sc,py-fy*sc));
     // dark, graded room
     bx.setTransform(dpr,0,0,dpr,0,0); bx.fillStyle='#040b15';bx.fillRect(0,0,W,H);
