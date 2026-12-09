@@ -1,11 +1,9 @@
 {% comment %}
-  Homepage hero: the IRIS anechoic chamber in black and white, with a soft light passing across it.
-  Used when a page sets "hero: chamber" in its front matter; drawn by _scripts/hero-chamber.js.
-  Without WebGL, the photo is shown on its own.
+  Homepage hero: the IRIS anechoic chamber in black and white, with the lab name and mission line.
+  Used when a page sets "hero: chamber" in its front matter. Styles in _styles/hero-chamber.scss.
 {% endcomment %}
-{% assign photo = page.hero-image | default: "images/chamber.jpg" | relative_url %}
+{% assign photo = page.hero-image | default: "images/chamber-bw.jpg" | relative_url %}
 <section class="cine" style="--photo: url('{{ photo | uri_escape }}')">
-  <canvas data-src="{{ photo }}" aria-hidden="true"></canvas>
   <div class="copy">
     <h1>{{ site.title }}</h1>
     {% if page.hero-text %}<p>{{ page.hero-text }}</p>{% endif %}

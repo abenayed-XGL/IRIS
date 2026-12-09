@@ -1,32 +1,42 @@
 ---
 ---
 
-/* homepage hero: the anechoic chamber with a soft light passing across it (see _includes/hero-chamber.html) */
+/*
+  homepage hero: the anechoic chamber in black and white (see _includes/hero-chamber.html)
+  the photo is already toned to the charcoal and silver of the wave banner; the gradients keep the
+  top dark for the text and quiet the instrument rack on the left
+*/
 .cine {
   position: relative;
   height: max(560px, calc(100svh - 80px));
   overflow: hidden;
-  isolation: isolate;
-  background: #16171b var(--photo) 50% 58% / cover no-repeat;
-  background-blend-mode: luminosity;
   color: #fff;
   text-align: center;
+  background-color: #121315;
+  background-image:
+    linear-gradient(rgba(18, 18, 21, 0.82), rgba(18, 18, 21, 0.18) 45%, rgba(18, 18, 21, 0.18) 82%, rgba(18, 18, 21, 0.85)),
+    linear-gradient(to right, rgba(18, 18, 21, 0.6), rgba(18, 18, 21, 0) 20%),
+    var(--photo);
+  background-repeat: no-repeat;
+  background-size: auto, auto, cover;
+  background-position: 0 0, 0 0, 60% 40%;
 }
-.cine::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: linear-gradient(rgba(18, 18, 22, 0.85), rgba(18, 18, 22, 0.4) 45%, rgba(18, 18, 22, 0.85));
+
+/* wide screens: frame the antenna and the far wall, as on the preview */
+@media (min-aspect-ratio: 4/3) {
+  .cine {
+    background-size: auto, auto, 123% auto;
+    background-position: 0 0, 0 0, 100% 40%;
+  }
 }
-.cine canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  display: block;
+
+/* phones: keep the antenna in view */
+@media (max-aspect-ratio: 3/4) {
+  .cine {
+    background-position: 0 0, 0 0, 46% 0;
+  }
 }
+
 .cine .copy {
   position: absolute;
   left: 0;
@@ -34,11 +44,12 @@
   top: clamp(56px, 11vh, 120px);
   padding: 0 24px;
 }
+
 .cine h1 {
   margin: 0 auto 18px;
   max-width: 15em;
   font-family: var(--title);
-  font-weight: var(--semi-bold, 500);
+  font-weight: var(--semi-bold);
   font-size: clamp(32px, 4.2vw, 58px);
   line-height: 1.06;
   letter-spacing: -0.015em;
@@ -47,10 +58,11 @@
   color: #fff;
   text-shadow: 0 1px 16px rgba(10, 10, 14, 0.7);
 }
+
 .cine .copy p {
   margin: 0 auto;
-  text-align: center;
   max-width: 30em;
+  text-align: center;
   font-size: clamp(17px, 1.6vw, 22px);
   line-height: 1.45;
   text-wrap: balance;

@@ -11,47 +11,32 @@ IRIS operates research infrastructure for designing and validating next-generati
 
 ## Capabilities
 
-{%
-  include feature.html
-  image="images/infrastructure/mimo-testbed.jpg"
-  title="MIMO testbed"
-  text="Multichannel transmitters and antenna arrays tested over the air in our anechoic chamber, for research on beamforming, array calibration and linearization under realistic operating conditions.
-
-  - Over-the-air testing in an anechoic chamber
-  - Phase-coherent multichannel operation"
-%}
-
-{%
-  include feature.html
-  image="images/infrastructure/wideband.jpg"
-  title="Ultra-wideband signal generation and analysis"
-  text="Generation and analysis of wideband modulated signals for characterizing components and systems for 6G.
-
-  - Modulated bandwidths of **8 GHz** and **16 GHz**
-  - Component and system characterization under realistic signals"
-  flip=true
-%}
-
-{%
-  include feature.html
-  image="images/infrastructure/multichannel.jpg"
-  title="Multichannel transmitters and receivers"
-  text="Phase-coherent transmit and receive chains for multichannel digital predistortion, digital beamforming and array calibration.
-
-  - **2 GHz** of bandwidth per channel
-  - Phase-coherent across channels"
-%}
-
-{%
-  include feature.html
-  image="images/infrastructure/antenna-arrays.jpg"
-  title="Antenna arrays and prototypes"
-  text="Antenna arrays and RF front-end prototypes characterized over the air in our chamber, alongside hardware designed and built by our students.
-
-  - Over-the-air characterization of antenna arrays
-  - In-house prototypes, from single boards to multichannel transmitters"
-  flip=true
-%}
+<div class="home-cards" data-cols="2">
+  <div class="home-card">
+    <div class="home-card-icon"><span style="--icon: url('{{ "images/infrastructure/mimo-testbed.svg" | relative_url }}')"></span></div>
+    <h3>MIMO testbed</h3>
+    <p>Multichannel transmitters and antenna arrays tested over the air in our anechoic chamber, for research on beamforming, array calibration and linearization under realistic operating conditions.</p>
+    <p class="key-figure">Over-the-air testing in an anechoic chamber</p>
+  </div>
+  <div class="home-card">
+    <div class="home-card-icon"><span style="--icon: url('{{ "images/infrastructure/wideband.svg" | relative_url }}')"></span></div>
+    <h3>Ultra-wideband signal generation and analysis</h3>
+    <p>Generation and analysis of wideband modulated signals for characterizing components and systems for 6G.</p>
+    <p class="key-figure">8 GHz and 16 GHz modulated bandwidths</p>
+  </div>
+  <div class="home-card">
+    <div class="home-card-icon"><span style="--icon: url('{{ "images/infrastructure/multichannel.svg" | relative_url }}')"></span></div>
+    <h3>Multichannel transmitters and receivers</h3>
+    <p>Phase-coherent transmit and receive chains for multichannel digital predistortion, digital beamforming and array calibration.</p>
+    <p class="key-figure">2 GHz of bandwidth per channel</p>
+  </div>
+  <div class="home-card">
+    <div class="home-card-icon"><span style="--icon: url('{{ "images/infrastructure/antenna-arrays.svg" | relative_url }}')"></span></div>
+    <h3>Antenna arrays and prototypes</h3>
+    <p>Antenna arrays and RF front-end prototypes characterized over the air in our chamber, alongside hardware designed and built by our students.</p>
+    <p class="key-figure">From single boards to complete arrays</p>
+  </div>
+</div>
 
 ## For Industry Partners
 

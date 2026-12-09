@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- four parallel amplifier chains -->
+  <path d="M4 8h12M24 8h20M4 19h12M24 19h20M4 30h12M24 30h20M4 41h12M24 41h20"/>
+  <path d="M16 4.5v7l7-3.5zM16 15.5v7l7-3.5zM16 26.5v7l7-3.5zM16 37.5v7l7-3.5z"/>
+</svg>
