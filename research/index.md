@@ -34,30 +34,6 @@ Research at the Intelligent Radio and Integrated Systems (IRIS) Laboratory focus
   </div>
 </div>
 
-## Selected Work
-
-A few recent examples from each area. See all of our [publications](/publications).
-
-### Hardware-aware digital signal processing
-
-{% include citation.html lookup="doi:10.1109/LMWT.2026.3676260" style="rich" %}
-{% include citation.html lookup="doi:10.1109/imsrfsa70221.2026.11624298" style="rich" %}
-
-### Large-scale antenna arrays
-
-{% include citation.html lookup="doi:10.1109/LMWT.2026.3678018" style="rich" %}
-{% include citation.html lookup="doi:10.1109/ims40360.2025.11104026" style="rich" %}
-
-### High-performance RF front ends
-
-{% include citation.html lookup="doi:10.1109/MMM.2026.3652159" style="rich" %}
-{% include citation.html lookup="doi:10.1109/tmtt.2024.3400688" style="rich" %}
-
-### Test and measurement techniques
-
-{% include citation.html lookup="doi:10.1109/iws69027.2026.11674606" style="rich" %}
-{% include citation.html lookup="doi:10.1109/TMTT.2024.3487823" style="rich" %}
-
 ## Research Training
 
 At IRIS, students and researchers engage in cutting-edge, industry-focused research using state-of-the-art design tools and equipment, developing the theoretical and practical skills needed to thrive in academia or industry.

@@ -12,25 +12,6 @@ The Intelligent Radio and Integrated Systems (IRIS) Laboratory at HKUST develops
 
 Our research advances RF circuits and systems, antenna arrays, signal processing, and test and measurement through hardware-aware, system-level design, with the goal of enabling practical, high-performance communication systems.
 
-## Inside the Lab
-
-<div class="lab-photos">
-  <figure>
-    <img src="{{ "images/facilities/chamber-room.jpg" | relative_url }}" alt="The IRIS anechoic chamber with its instrument rack" loading="lazy">
-    <figcaption>Over-the-air testing in our anechoic chamber</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ "images/facilities/mimo-transmitter.jpg" | relative_url }}" alt="Inside a four-channel transmitter built at IRIS" loading="lazy">
-    <figcaption>A four-channel MIMO transmitter built in-house</figcaption>
-  </figure>
-  <figure>
-    <img src="{{ "images/facilities/bench.jpg" | relative_url }}" alt="Amplifier measurement on the lab bench" loading="lazy">
-    <figcaption>Characterizing an amplifier on the bench</figcaption>
-  </figure>
-</div>
-
-<a class="home-card-link" href="{{ "facilities" | relative_url }}">Explore our facilities</a>
-
 ## Highlights
 
 <!-- Edit the cards below: title, description, link and icon. -->
