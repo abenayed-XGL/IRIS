@@ -216,3 +216,27 @@ header:not([data-big]) .title-text {
     padding-left: 16px;
   }
 }
+
+/* 8. Polish (Dec 2026): stronger page titles, slightly larger reading text,
+   and a lead paragraph style for the homepage */
+h1 {
+  font-size: 1.9rem;
+  font-weight: var(--semi-bold);
+  letter-spacing: 3px;
+}
+
+h1 > .icon {
+  color: var(--primary);
+  opacity: 0.6;
+}
+
+@media (min-width: 900px) {
+  main {
+    font-size: 1.0625rem;
+  }
+}
+
+p.lead {
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
