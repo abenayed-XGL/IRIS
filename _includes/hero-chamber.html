@@ -1,9 +1,10 @@
 {% comment %}
-  Homepage hero: the IRIS anechoic chamber in black and white, with the lab name and mission line.
+  Homepage hero: the IRIS anechoic chamber in black and white, with three blue beams lighting the
+  absorbers from the antenna, and the lab name and mission line.
   Used when a page sets "hero: chamber" in its front matter. Styles in _styles/hero-chamber.scss;
   _scripts/hero-chamber.js moves the photo a little slower than the page as you scroll.
 {% endcomment %}
-{% assign photo = page.hero-image | default: "images/chamber-bw.jpg" | relative_url %}
+{% assign photo = page.hero-image | default: "images/chamber-beams.jpg" | relative_url %}
 <section class="cine">
   <div class="cine-photo" style="--photo: url('{{ photo | uri_escape }}')" aria-hidden="true"></div>
   <div class="copy">
