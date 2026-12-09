@@ -8,6 +8,8 @@ hero-text: Physical-layer technologies for next-generation wireless and satellit
 
 ## Our Mission
 
+The Intelligent Radio and Integrated Systems (IRIS) Laboratory at HKUST develops enabling physical-layer technologies for next-generation wireless and satellite communications.
+
 Our research advances RF circuits and systems, antenna arrays, signal processing, and test and measurement through hardware-aware, system-level design, with the goal of enabling practical, high-performance communication systems.
 
 ## Highlights

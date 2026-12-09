@@ -34,23 +34,6 @@ Research at the Intelligent Radio and Integrated Systems (IRIS) Laboratory focus
   </div>
 </div>
 
-## Testbeds
-
-<div class="testbeds">
-  <figure class="wide">
-    <img src="{{ "images/testbeds/over-the-air.jpg" | relative_url }}" alt="Antenna under test in the IRIS anechoic chamber" loading="lazy">
-    <figcaption><b>Over-the-air testing</b><span>Antenna arrays and multichannel transmitters are validated over the air in our anechoic chamber.</span></figcaption>
-  </figure>
-  <figure>
-    <img src="{{ "images/testbeds/mimo-transmitter.jpg" | relative_url }}" alt="Four-channel MIMO transmitter between its instruments" loading="lazy">
-    <figcaption><b>Multichannel MIMO transmitter</b><span>A four-channel transmitter designed and built in-house, our platform for multichannel linearization and array calibration.</span></figcaption>
-  </figure>
-  <figure>
-    <img src="{{ "images/testbeds/load-pull.jpg" | relative_url }}" alt="Active load-pull measurement of a power amplifier" loading="lazy">
-    <figcaption><b>Active load-pull</b><span>Power amplifiers characterized under wideband modulated signals and controlled load conditions.</span></figcaption>
-  </figure>
-</div>
-
 ## Research Training
 
 At IRIS, students and researchers engage in cutting-edge, industry-focused research using state-of-the-art design tools and equipment, developing the theoretical and practical skills needed to thrive in academia or industry.
