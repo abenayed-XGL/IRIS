@@ -1,8 +1,13 @@
 {% comment %}
-  Site footer: lab details, page links, contact links and the dark-mode switch.
-  Styles in _styles/refresh.scss (section 9). Contact links come from "links" in _config.yaml.
+  Site footer: the lab, contact links and the dark-mode switch, on the same darkened waves as the
+  header. Styles in _styles/refresh.scss (section 9). Contact links come from "links" in _config.yaml.
 {% endcomment %}
-<footer class="site-footer">
+{% assign image = page.footer | default: site.footer %}
+<footer
+  class="site-footer background"
+  style="--image: url('{{ image | relative_url | uri_escape }}')"
+  data-dark="true"
+>
   <div class="sf-wrap">
     <div class="sf-top">
       <div class="sf-brand">
@@ -14,32 +19,28 @@
         </div>
       </div>
 
-      <div class="sf-col">
-        <p class="sf-h">Explore</p>
-        <a href="{{ "research" | relative_url }}">Research</a>
-        <a href="{{ "publications" | relative_url }}">Publications</a>
-        <a href="{{ "patents" | relative_url }}">Patents</a>
-        <a href="{{ "team" | relative_url }}">Team</a>
-      </div>
-
-      <div class="sf-col">
-        <p class="sf-h">Join</p>
-        <a href="{{ "opportunities" | relative_url }}">Opportunities</a>
-        <a href="{{ "contact" | relative_url }}">Contact</a>
-        <a href="https://members.iris-lab.org" target="_blank" rel="noopener nofollow">Lab members</a>
-      </div>
-
-      <div class="sf-col">
-        <p class="sf-h">Connect</p>
-        {% if site.links.email %}<a href="mailto:{{ site.links.email }}">Email</a>{% endif %}
-        {% if site.links.google-scholar %}<a href="https://scholar.google.com/citations?user={{ site.links.google-scholar }}">Google Scholar</a>{% endif %}
-        {% if site.links.orcid %}<a href="https://orcid.org/{{ site.links.orcid }}">ORCID</a>{% endif %}
+      <div class="sf-links">
+        {% if site.links.email %}
+          <a class="sf-icon" href="mailto:{{ site.links.email }}" aria-label="Email" data-tooltip="Email"><i class="fa-solid fa-envelope"></i></a>
+        {% endif %}
+        {% if site.links.google-scholar %}
+          <a class="sf-icon" href="https://scholar.google.com/citations?user={{ site.links.google-scholar }}" aria-label="Google Scholar" data-tooltip="Google Scholar"><i class="fa-brands fa-google"></i></a>
+        {% endif %}
+        {% if site.links.orcid %}
+          <a class="sf-icon" href="https://orcid.org/{{ site.links.orcid }}" aria-label="ORCID" data-tooltip="ORCID"><i class="fa-brands fa-orcid"></i></a>
+        {% endif %}
+        <a
+          class="sf-members"
+          href="https://members.iris-lab.org"
+          target="_blank"
+          rel="noopener nofollow"
+          data-tooltip="Inventory and equipment booking (sign-in required)"
+        ><i class="fa-solid fa-lock"></i>Lab members</a>
       </div>
     </div>
 
     <div class="sf-legal">
-      <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}, HKUST</span>
-      <span>Room 2422, HKUST, Clear Water Bay, Kowloon, Hong Kong</span>
+      <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
       <input
         type="checkbox"
         class="dark-toggle"

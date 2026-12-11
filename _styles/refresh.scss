@@ -220,18 +220,18 @@ header:not([data-big]) .title-text {
 /* 9. Header and footer (Dec 2026): a slim translucent bar with light type, and an organised footer.
    Inspired by Apple, Google and IBM sites: thin text, no boxes, one quiet accent. */
 
-/* the bar: 52px, translucent dark, blurred, a hairline at the bottom; no wave image */
+/* the bar: 52px, the lab's waves darkened to a quiet texture, a hairline at the bottom */
 header.background:not([data-big]) {
   min-height: 52px;
   padding: 0 28px;
   gap: 0 24px;
-  background: rgb(22 22 24 / 94%);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 8%);
+  background: #141518;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 7%);
 }
-header.background:not([data-big]):before {
-  display: none;
+header.background:not([data-big]):before,
+footer.site-footer.background:before {
+  background-image: linear-gradient(rgb(18 19 22 / 76%), rgb(18 19 22 / 76%)), var(--image);
+  background-position: 50% 35%;
 }
 
 header:not([data-big]) .logo {
@@ -357,115 +357,103 @@ header:not([data-big]) nav > a:focus-visible {
     border-left: 0;
     border-bottom: 0;
   }
-  header.background:not([data-big]):has(.nav-toggle:checked) {
-    background: rgb(22 22 24 / 97%);
-  }
 }
 
-/* home page: the bar floats over the chamber photo, which starts at the top of the screen */
-header.background:not([data-big]):has(+ .cine) {
-  background: rgb(22 22 24 / 45%);
-  box-shadow: none;
-}
-header + .cine {
-  margin-top: -52px;
-  height: max(572px, calc(100svh - 198px));
-}
-header + .cine .copy {
-  top: calc(52px + clamp(48px, 10vh, 110px));
-}
-
-/* footer: light, organised in columns, small type; dark in dark mode */
+/* footer: the same darkened waves as the bar; the lab on the left, contact links on the right */
 footer.site-footer {
   display: block;
   padding: 0;
   box-shadow: none;
-  background: #f5f5f7;
-  color: #6e6e73;
+  background: #141518;
+  color: rgb(255 255 255 / 60%);
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
   text-align: left;
-}
-[data-dark="true"] footer.site-footer {
-  background: #161617;
-  color: #a1a1a6;
 }
 .site-footer .sf-wrap {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 44px 28px 22px;
+  padding: 40px 28px 20px;
 }
 .site-footer .sf-top {
-  display: grid;
-  grid-template-columns: minmax(0, 2.4fr) repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  padding-bottom: 30px;
-  border-bottom: 1px solid #d2d2d7;
-}
-[data-dark="true"] .site-footer .sf-top {
-  border-color: #424245;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
 }
 .site-footer .sf-brand {
   display: flex;
-  gap: 14px;
-  align-items: flex-start;
+  gap: 16px;
+  align-items: center;
 }
 .site-footer .sf-brand img {
-  width: 30px;
-  height: 36px;
+  width: 34px;
+  height: 42px;
   object-fit: contain;
   flex: none;
 }
 .site-footer .sf-name {
   display: block;
-  margin-bottom: 6px;
-  color: #1d1d1f;
-  font-size: 14px;
+  margin-bottom: 3px;
+  color: rgb(255 255 255 / 92%);
+  font-size: 15px;
   font-weight: 500;
+  letter-spacing: 0.01em;
 }
-[data-dark="true"] .site-footer .sf-name,
-[data-dark="true"] .site-footer .sf-h {
-  color: #f5f5f7;
+.site-footer .sf-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-.site-footer .sf-h {
-  margin: 0 0 10px;
-  color: #1d1d1f;
-  font-size: 13px;
-  font-weight: 600;
-}
-.site-footer .sf-col a {
-  display: block;
-  padding: 3px 0;
-  color: #424245 !important;
+.site-footer .sf-icon,
+.site-footer .sf-members {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+  color: rgb(255 255 255 / 80%) !important;
   text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
-[data-dark="true"] .site-footer .sf-col a {
-  color: #c7c7cc !important;
+.site-footer .sf-icon {
+  width: 38px;
+  font-size: 15px;
 }
-.site-footer .sf-col a:hover {
-  color: var(--primary) !important;
+.site-footer .sf-members {
+  gap: 8px;
+  padding: 0 16px;
+  margin-left: 6px;
+  font-size: 13px;
+}
+.site-footer .sf-members .fa-lock {
+  font-size: 11px;
+}
+.site-footer .sf-icon:hover,
+.site-footer .sf-members:hover {
+  color: #fff !important;
+  border-color: rgb(255 255 255 / 55%);
+  background: rgb(255 255 255 / 6%);
 }
 .site-footer .sf-legal {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   gap: 12px 24px;
-  padding-top: 18px;
+  padding-top: 16px;
   font-size: 12px;
-}
-.site-footer .sf-legal span + span {
-  margin-left: auto;
+  color: rgb(255 255 255 / 45%);
 }
 @media (max-width: 760px) {
   .site-footer .sf-top {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px 20px;
+    flex-direction: column;
+    align-items: flex-start;
   }
   .site-footer .sf-brand {
-    grid-column: 1 / -1;
-  }
-  .site-footer .sf-legal span + span {
-    margin-left: 0;
+    align-items: flex-start;
   }
 }
