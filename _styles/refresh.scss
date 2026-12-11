@@ -383,11 +383,14 @@ header + .cine .copy {
   top: calc(52px + clamp(48px, 10vh, 110px));
 }
 
-/* footer: the lab's waves, darkened and centred on the wave band; the lab on the left, contact links on the right */
+/* footer: the lab's waves, darkened, with the crest shifted to the left; darkest at the top so it
+   meets the page smoothly in dark mode. The lab on the left, contact links and dark mode on the right */
 footer.site-footer.background:before {
-  background-image: linear-gradient(rgb(18 19 22 / 70%), rgb(18 19 22 / 70%)), var(--image);
-  background-size: cover;
-  background-position: 50% 46%;
+  background-image:
+    linear-gradient(rgb(24 24 24 / 97%), rgb(22 22 24 / 74%) 60%, rgb(22 22 24 / 82%)),
+    var(--image);
+  background-size: auto, 140% auto;
+  background-position: 0 0, 100% 45%;
 }
 footer.site-footer {
   display: block;
@@ -402,16 +405,14 @@ footer.site-footer {
 .site-footer .sf-wrap {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 56px 28px 22px;
+  padding: 34px 28px;
 }
 .site-footer .sf-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 24px 40px;
-  padding-bottom: 26px;
-  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  gap: 20px 40px;
 }
 .site-footer .sf-brand {
   display: flex;
@@ -419,8 +420,8 @@ footer.site-footer {
   align-items: center;
 }
 .site-footer .sf-brand img {
-  width: 34px;
-  height: 42px;
+  width: 30px;
+  height: 38px;
   object-fit: contain;
   flex: none;
 }
@@ -442,7 +443,7 @@ footer.site-footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 38px;
+  height: 36px;
   border: 1px solid rgb(255 255 255 / 18%);
   border-radius: 999px;
   color: rgb(255 255 255 / 80%) !important;
@@ -450,12 +451,13 @@ footer.site-footer {
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 .site-footer .sf-icon {
-  width: 38px;
+  width: 36px;
   font-size: 15px;
 }
 .site-footer .sf-members {
   gap: 8px;
   padding: 0 16px;
+  white-space: nowrap;
   margin-left: 6px;
   font-size: 13px;
 }
@@ -468,19 +470,22 @@ footer.site-footer {
   border-color: rgb(255 255 255 / 55%);
   background: rgb(255 255 255 / 6%);
 }
-.site-footer .sf-legal {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px 24px;
-  padding-top: 16px;
-  font-size: 12px;
-  color: rgb(255 255 255 / 45%);
+.site-footer .dark-toggle {
+  margin-left: 14px;
 }
 @media (max-width: 760px) {
   .site-footer .sf-top {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .site-footer .sf-links {
+    gap: 8px;
+  }
+  .site-footer .sf-members {
+    margin-left: 2px;
+  }
+  .site-footer .dark-toggle {
+    margin-left: 6px;
   }
   .site-footer .sf-brand {
     align-items: flex-start;

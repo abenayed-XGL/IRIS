@@ -1,6 +1,6 @@
 {% comment %}
-  Site footer: the lab, contact links and the dark-mode switch, on the same darkened waves as the
-  header. Styles in _styles/refresh.scss (section 9). Contact links come from "links" in _config.yaml.
+  Site footer: the lab, contact links and the dark-mode switch, on the darkened waves.
+  Styles in _styles/refresh.scss (section 9). Contact links come from "links" in _config.yaml.
 {% endcomment %}
 {% assign image = page.footer | default: site.footer %}
 <footer
@@ -36,18 +36,8 @@
           rel="noopener nofollow"
           data-tooltip="Inventory and equipment booking (sign-in required)"
         ><i class="fa-solid fa-lock"></i>Lab members</a>
+        <input type="checkbox" class="dark-toggle" data-tooltip="Dark mode" aria-label="toggle dark mode" oninput="onDarkToggleChange(event)">
       </div>
-    </div>
-
-    <div class="sf-legal">
-      <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
-      <input
-        type="checkbox"
-        class="dark-toggle"
-        data-tooltip="Dark mode"
-        aria-label="toggle dark mode"
-        oninput="onDarkToggleChange(event)"
-      >
     </div>
   </div>
 </footer>
