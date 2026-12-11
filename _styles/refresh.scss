@@ -378,7 +378,13 @@ header.background:not([data-big]).over-photo {
 }
 header + .cine {
   margin-top: -52px;
-  height: max(572px, calc(100svh - 198px));
+  /* the same height rule as in hero-chamber.scss, plus the 52px that sit under the bar */
+  height: calc(52px + clamp(max(520px, 38vw), 100svh - 250px, max(520px, 46vw)));
+}
+@media (max-width: 600px) {
+  header + .cine {
+    height: max(572px, calc(100svh - 198px));
+  }
 }
 header + .cine .copy {
   top: calc(52px + clamp(48px, 10vh, 110px));

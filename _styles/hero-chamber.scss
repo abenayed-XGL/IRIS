@@ -7,8 +7,10 @@
 */
 .cine {
   position: relative;
-  /* a little shorter than the screen, so the start of the page shows below and invites scrolling */
-  height: max(520px, calc(100svh - 250px));
+  /* a little shorter than the screen, so the start of the page shows below and invites scrolling,
+     but kept between about 2.2:1 and 2.6:1 wide on computers and tablets, so the photo is framed
+     the same way on every screen shape (it is never taller than 46% or shorter than 38% of its width) */
+  height: clamp(max(520px, 38vw), 100svh - 250px, max(520px, 46vw));
   overflow: hidden;
   isolation: isolate;
   color: #fff;
@@ -16,7 +18,15 @@
   background: #121315;
 }
 
-/* the photo */
+/* phones: as tall as the screen allows, framed on the antenna and the start of the beams */
+@media (max-width: 600px) {
+  .cine {
+    height: max(520px, calc(100svh - 250px));
+  }
+}
+
+/* the photo, already cropped to the antenna, the beams and the far wall (images/chamber-hero.jpg),
+   always fills the width on computers and tablets, so only a little of the top and bottom varies */
 .cine-photo {
   position: absolute;
   inset: 0;
@@ -31,7 +41,13 @@
   max-height: none;
   height: 100%;
   object-fit: cover;
-  object-position: 60% 40%;
+  object-position: 50% 40%;
+}
+
+@media (max-width: 600px) {
+  .cine-photo img {
+    object-position: 15% 0;
+  }
 }
 
 /* keep the top dark for the text and quiet the instrument rack on the left */
@@ -44,24 +60,6 @@
   background:
     linear-gradient(rgba(18, 18, 21, 0.82), rgba(18, 18, 21, 0.18) 45%, rgba(18, 18, 21, 0.18) 82%, rgba(18, 18, 21, 0.85)),
     linear-gradient(to right, rgba(18, 18, 21, 0.6), rgba(18, 18, 21, 0) 20%);
-}
-
-/* wide screens: zoom in a little to frame the antenna, the beams and the far wall */
-@media (min-aspect-ratio: 4/3) {
-  .cine-photo img {
-    inset: auto 0 auto auto;
-    top: 40%;
-    width: 123%;
-    height: auto;
-    transform: translateY(-40%);
-  }
-}
-
-/* phones: keep the antenna in view */
-@media (max-aspect-ratio: 3/4) {
-  .cine-photo img {
-    object-position: 46% 0;
-  }
 }
 
 .cine .copy {
