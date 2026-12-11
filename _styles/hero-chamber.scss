@@ -7,7 +7,8 @@
 */
 .cine {
   position: relative;
-  height: max(560px, calc(100svh - 80px));
+  /* a little shorter than the screen, so the start of the page shows below and invites scrolling */
+  height: max(520px, calc(100svh - 250px));
   overflow: hidden;
   isolation: isolate;
   color: #fff;
@@ -15,13 +16,22 @@
   background: #121315;
 }
 
-/* the photo; it only ever moves down as you scroll, so the part it uncovers is already off screen */
+/* the photo */
 .cine-photo {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: var(--photo) no-repeat 60% 40% / cover;
-  will-change: transform;
+}
+
+.cine-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
 }
 
 /* keep the top dark for the text and quiet the instrument rack on the left */
@@ -36,18 +46,21 @@
     linear-gradient(to right, rgba(18, 18, 21, 0.6), rgba(18, 18, 21, 0) 20%);
 }
 
-/* wide screens: frame the antenna and the far wall */
+/* wide screens: zoom in a little to frame the antenna, the beams and the far wall */
 @media (min-aspect-ratio: 4/3) {
-  .cine-photo {
-    background-size: 123% auto;
-    background-position: 100% 40%;
+  .cine-photo img {
+    inset: auto 0 auto auto;
+    top: 40%;
+    width: 123%;
+    height: auto;
+    transform: translateY(-40%);
   }
 }
 
 /* phones: keep the antenna in view */
 @media (max-aspect-ratio: 3/4) {
-  .cine-photo {
-    background-position: 46% 0;
+  .cine-photo img {
+    object-position: 46% 0;
   }
 }
 

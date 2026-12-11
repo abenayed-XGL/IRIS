@@ -1,12 +1,23 @@
 {% comment %}
   Homepage hero: the IRIS anechoic chamber in black and white, with three blue beams lighting the
   absorbers from the antenna, and the lab name and mission line.
-  Used when a page sets "hero: chamber" in its front matter. Styles in _styles/hero-chamber.scss;
-  _scripts/hero-chamber.js moves the photo a little slower than the page as you scroll.
+  Used when a page sets "hero: chamber" in its front matter. Styles in _styles/hero-chamber.scss.
+  The browser picks the smallest WebP that is sharp enough for the screen (1000, 1600 or 2000 px
+  wide); older browsers get the JPEG.
 {% endcomment %}
-{% assign photo = page.hero-image | default: "images/chamber-beams.jpg" | relative_url %}
+{% assign photo = page.hero-image | default: "images/chamber-beams.jpg" %}
 <section class="cine">
-  <div class="cine-photo" style="--photo: url('{{ photo | uri_escape }}')" aria-hidden="true"></div>
+  <picture class="cine-photo" aria-hidden="true">
+    {% unless page.hero-image %}
+      {% assign stem = photo | remove: ".jpg" %}
+      <source
+        type="image/webp"
+        srcset="{{ stem | append: '-1000.webp' | relative_url }} 1000w, {{ stem | append: '-1600.webp' | relative_url }} 1600w, {{ stem | append: '-2000.webp' | relative_url }} 2000w"
+        sizes="(max-aspect-ratio: 3/4) 220vw, (max-aspect-ratio: 4/3) 140vw, 123vw"
+      >
+    {% endunless %}
+    <img src="{{ photo | relative_url }}" alt="" fetchpriority="high">
+  </picture>
   <div class="copy">
     <h1>{{ site.title }}</h1>
     {% if page.hero-text %}<p>{{ page.hero-text }}</p>{% endif %}
