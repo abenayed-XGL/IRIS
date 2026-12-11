@@ -1,16 +1,12 @@
 {% comment %}
-  Site footer, a slim bar the same size as the menu bar: the lab name and HKUST on the left; email, Google Scholar, ORCID, Lab members and the dark-mode switch on
-  the right, over the lab's waves (images/waves-depth.jpg, the header wave image with a soft glow added),
-  with a faint softer copy behind it for depth.
+  Site footer: a slim bar the same size as the menu bar, over the lab's waves (images/waves-depth.jpg, the
+  header wave image with a soft glow added), with these buttons in the middle: email, Google Scholar,
+  ORCID, Lab members and the dark-mode switch.
   Styles in _styles/refresh.scss (section 9). Contact links come from "links" in _config.yaml.
 {% endcomment %}
 <footer class="site-footer" style="--waves: url('{{ "images/waves-depth.jpg" | relative_url }}')">
   <div class="sf-wrap">
     <div class="sf-top">
-      <div class="sf-brand">
-        <span class="sf-name"><span class="sf-full">{{ site.title }}</span><span class="sf-short">{{ site.short-title | default: site.title }}</span></span>
-        <span class="sf-uni"><span class="sf-full">The Hong Kong University of Science and Technology</span><span class="sf-short">HKUST</span></span>
-      </div>
       <div class="sf-links">
         {% if site.links.email %}
           <a class="sf-link" href="mailto:{{ site.links.email }}" aria-label="Email" data-tooltip="Email"><i class="fa-solid fa-envelope"></i><span>Email</span></a>

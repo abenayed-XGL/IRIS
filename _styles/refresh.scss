@@ -428,8 +428,7 @@ footer.site-footer::after {
     linear-gradient(rgb(20 21 24 / 54%), rgb(20 21 24 / 54%)),
     var(--waves);
 }
-/* a slim bar the same height and width as the menu bar: the lab name on the left, as in the bar, and the
-   buttons on the right */
+/* a slim bar the same height and width as the menu bar, with the buttons in the middle */
 .site-footer .sf-wrap {
   position: relative;
   min-height: 52px;
@@ -440,40 +439,8 @@ footer.site-footer::after {
 .site-footer .sf-top {
   flex: 1;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 24px;
-  min-width: 0;
-}
-.site-footer .sf-brand {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 15px;
-  letter-spacing: 0.01em;
-}
-.site-footer .sf-name {
-  color: rgb(255 255 255 / 92%);
-  font-weight: 400;
-}
-.site-footer .sf-uni {
-  color: rgb(255 255 255 / 60%);
-  font-weight: 200;
-}
-.site-footer .sf-short {
-  display: none;
-}
-@media (max-width: 1200px) {
-  .site-footer .sf-full {
-    display: none;
-  }
-  .site-footer .sf-short {
-    display: inline;
-  }
 }
 @media (max-width: 960px) {
   .site-footer .sf-wrap {
@@ -540,7 +507,7 @@ footer.site-footer::after {
 .site-footer .dark-toggle:checked:after {
   left: calc(100% - 13px);
 }
-/* phones: the same slim bar, with the wave shown large and calm and dimmed; Lab members is the lock only */
+/* phones: the same slim bar, with the wave shown large and calm and dimmed */
 @media (max-width: 760px) {
   footer.site-footer::after {
     background-image:
@@ -556,17 +523,6 @@ footer.site-footer::after {
   }
   .site-footer .sf-links {
     gap: 6px;
-  }
-  .site-footer .sf-members {
-    padding: 0;
-    margin-left: 0;
-  }
-  .site-footer .sf-members span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
   .site-footer .dark-toggle {
     margin-left: 4px;
