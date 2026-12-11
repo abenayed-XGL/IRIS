@@ -410,23 +410,16 @@ footer.site-footer::after {
   pointer-events: none;
   background-repeat: no-repeat;
 }
-/* near layer: the waves themselves, evenly darkened at both sides and along the top */
+/* the whole wave squeezed into the slim bar (images/waves-strip.jpg, the wave band of waves-depth.jpg
+   resized to 2880 x 112), dimmed evenly and faded at both ends */
 footer.site-footer::after {
   z-index: -1;
   background-image:
-    linear-gradient(rgb(20 21 24 / 80%), rgb(20 21 24 / 0%) 50%),
-    linear-gradient(90deg, rgb(20 21 24 / 40%), rgb(20 21 24 / 0%) 28%, rgb(20 21 24 / 0%) 72%, rgb(20 21 24 / 40%)),
-    linear-gradient(rgb(20 21 24 / 54%), rgb(20 21 24 / 54%)),
+    linear-gradient(90deg, rgb(20 21 24 / 70%), rgb(20 21 24 / 0%) 22%, rgb(20 21 24 / 0%) 78%, rgb(20 21 24 / 70%)),
+    linear-gradient(rgb(20 21 24 / 42%), rgb(20 21 24 / 42%)),
     var(--waves);
-  background-size: auto, auto, auto, cover;
-  background-position: 0 0, 0 0, 0 0, 50% 46%;
-}
-[data-dark="true"] footer.site-footer::after {
-  background-image:
-    linear-gradient(#181818, rgb(24 24 24 / 0%) 50%),
-    linear-gradient(90deg, rgb(20 21 24 / 40%), rgb(20 21 24 / 0%) 28%, rgb(20 21 24 / 0%) 72%, rgb(20 21 24 / 40%)),
-    linear-gradient(rgb(20 21 24 / 54%), rgb(20 21 24 / 54%)),
-    var(--waves);
+  background-size: auto, auto, 100% 100%;
+  background-position: 0 0, 0 0, center;
 }
 /* a slim bar the same height and width as the menu bar, with the buttons in the middle */
 .site-footer .sf-wrap {
@@ -507,19 +500,10 @@ footer.site-footer::after {
 .site-footer .dark-toggle:checked:after {
   left: calc(100% - 13px);
 }
-/* phones: the same slim bar, with the wave shown large and calm and dimmed */
+/* phones: the middle part of the wave, so its curves are not squeezed together */
 @media (max-width: 760px) {
   footer.site-footer::after {
-    background-image:
-      linear-gradient(rgb(20 21 24 / 60%), rgb(20 21 24 / 60%)),
-      var(--waves);
-    background-size: auto, 1100px auto;
-    background-position: 0 0, 50% 50%;
-  }
-  [data-dark="true"] footer.site-footer::after {
-    background-image:
-      linear-gradient(rgb(20 21 24 / 60%), rgb(20 21 24 / 60%)),
-      var(--waves);
+    background-size: auto, auto, 1000px 100%;
   }
   .site-footer .sf-links {
     gap: 6px;
