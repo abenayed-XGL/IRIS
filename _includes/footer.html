@@ -1,43 +1,30 @@
 {% comment %}
-  Site footer: the lab, contact links and the dark-mode switch, on the darkened waves.
-  Styles in _styles/refresh.scss (section 9). Contact links come from "links" in _config.yaml.
+  Site footer: the lab, then contact links and the dark-mode switch. Apple-style, lined up with the
+  page content. Styles in _styles/refresh.scss (section 9). Contact links come from "links" in _config.yaml.
 {% endcomment %}
-{% assign image = page.footer | default: site.footer %}
-<footer
-  class="site-footer background"
-  style="--image: url('{{ image | relative_url | uri_escape }}')"
-  data-dark="true"
->
+<footer class="site-footer">
   <div class="sf-wrap">
-    <div class="sf-top">
-      <div class="sf-brand">
-        <img src="{{ "images/logo.png" | relative_url }}" alt="">
-        <div>
-          <span class="sf-name">{{ site.title }}</span>
-          Department of Electronic and Computer Engineering<br>
-          The Hong Kong University of Science and Technology
-        </div>
+    <div class="sf-brand">
+      <img src="{{ "images/logo.png" | relative_url }}" alt="">
+      <div>
+        <span class="sf-name">{{ site.title }}</span>
+        Department of Electronic and Computer Engineering, The Hong Kong University of Science and Technology
       </div>
-
+    </div>
+    <div class="sf-bottom">
       <div class="sf-links">
-        {% if site.links.email %}
-          <a class="sf-icon" href="mailto:{{ site.links.email }}" aria-label="Email" data-tooltip="Email"><i class="fa-solid fa-envelope"></i></a>
-        {% endif %}
-        {% if site.links.google-scholar %}
-          <a class="sf-icon" href="https://scholar.google.com/citations?user={{ site.links.google-scholar }}" aria-label="Google Scholar" data-tooltip="Google Scholar"><i class="fa-brands fa-google"></i></a>
-        {% endif %}
-        {% if site.links.orcid %}
-          <a class="sf-icon" href="https://orcid.org/{{ site.links.orcid }}" aria-label="ORCID" data-tooltip="ORCID"><i class="fa-brands fa-orcid"></i></a>
-        {% endif %}
-        <a
-          class="sf-members"
-          href="https://members.iris-lab.org"
-          target="_blank"
-          rel="noopener nofollow"
-          data-tooltip="Inventory and equipment booking (sign-in required)"
-        ><i class="fa-solid fa-lock"></i>Lab members</a>
-        <input type="checkbox" class="dark-toggle" data-tooltip="Dark mode" aria-label="toggle dark mode" oninput="onDarkToggleChange(event)">
+        {% if site.links.email %}<a href="mailto:{{ site.links.email }}">Email</a>{% endif %}
+        {% if site.links.google-scholar %}<a href="https://scholar.google.com/citations?user={{ site.links.google-scholar }}">Google Scholar</a>{% endif %}
+        {% if site.links.orcid %}<a href="https://orcid.org/{{ site.links.orcid }}">ORCID</a>{% endif %}
+        <a href="https://members.iris-lab.org" target="_blank" rel="noopener nofollow" data-tooltip="Inventory and equipment booking (sign-in required)">Lab members</a>
       </div>
+      <input
+        type="checkbox"
+        class="dark-toggle"
+        data-tooltip="Dark mode"
+        aria-label="toggle dark mode"
+        oninput="onDarkToggleChange(event)"
+      >
     </div>
   </div>
 </footer>

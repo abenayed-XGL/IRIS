@@ -1,6 +1,6 @@
 /*
-  Home page: while the menu bar is over the chamber photo it is clearer (class "over-photo", see
-  _styles/refresh.scss section 9); once you scroll past the photo it becomes the normal glossy bar.
+  Home page: while the menu bar is over the chamber photo it is dark glass (class "over-photo", see
+  _styles/refresh.scss section 9); once you scroll past the photo it becomes the normal light bar.
 */
 document.addEventListener("DOMContentLoaded", function () {
   var hero = document.querySelector(".cine");
