@@ -218,7 +218,8 @@ header:not([data-big]) .title-text {
 }
 
 /* 9. Header and footer (Dec 2026): a slim dark glossy bar with light type, and a dark footer with the
-   lab's waves drawn as a 3D ribbon of fine strands (images/footer-waves.jpg), centred and symmetric. */
+   lab's own waves (images/waves-depth.jpg: backgroundV3 with a glow added), in two slowly drifting
+   layers for depth. */
 
 /* the bar: 52px, glossy dark glass: translucent, blurred, a faint sheen at the top and a hairline below */
 header.background:not([data-big]) {
@@ -383,35 +384,77 @@ header + .cine .copy {
   top: calc(52px + clamp(48px, 10vh, 110px));
 }
 
-/* ---------- footer ---------- */
+/* ---------- footer: the lab's waves, centred, in two layers that drift slowly in opposite directions ---------- */
 footer.site-footer {
+  position: relative;
   display: block;
   padding: 0;
+  overflow: hidden;
+  isolation: isolate;
   box-shadow: none;
+  background: #141518;
   color: rgb(255 255 255 / 60%);
   font-size: 13px;
   line-height: 1.55;
   text-align: left;
-  background-color: #131416;
-  background-image:
-    linear-gradient(90deg, rgb(19 20 22 / 80%), rgb(19 20 22 / 25%) 32%, rgb(19 20 22 / 0%) 50%, rgb(19 20 22 / 25%) 68%, rgb(19 20 22 / 80%)),
-    linear-gradient(#131416, rgb(19 20 22 / 0%) 14%, rgb(19 20 22 / 0%) 86%, #131416),
-    var(--waves);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: auto, auto, max(100%, 1600px) auto;
 }
-footer.site-footer.background:before {
-  display: none;
+/* far layer: the same waves, larger, soft and faint, for depth */
+footer.site-footer::before,
+footer.site-footer::after {
+  content: "";
+  position: absolute;
+  inset: -12% -8%;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+footer.site-footer::before {
+  z-index: -2;
+  background-image: var(--waves);
+  background-size: cover;
+  background-position: 50% 44%;
+  opacity: 0.35;
+  filter: blur(5px);
+  transform: scale(1.18);
+  animation: sf-far 44s ease-in-out infinite alternate;
+}
+/* near layer: the waves themselves, evenly darkened at both sides and along the top */
+footer.site-footer::after {
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(20 21 24 / 80%), rgb(20 21 24 / 0%) 50%),
+    linear-gradient(90deg, rgb(20 21 24 / 40%), rgb(20 21 24 / 0%) 28%, rgb(20 21 24 / 0%) 72%, rgb(20 21 24 / 40%)),
+    linear-gradient(rgb(20 21 24 / 54%), rgb(20 21 24 / 54%)),
+    var(--waves);
+  background-size: auto, auto, auto, cover;
+  background-position: 0 0, 0 0, 0 0, 50% 46%;
+  animation: sf-near 32s ease-in-out infinite alternate;
+}
+@keyframes sf-near {
+  from { transform: translate3d(-3%, 0, 0); }
+  to { transform: translate3d(3%, 0, 0); }
+}
+@keyframes sf-far {
+  from { transform: scale(1.18) translate3d(2.5%, 1.5%, 0); }
+  to { transform: scale(1.18) translate3d(-2.5%, -1.5%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  footer.site-footer::before,
+  footer.site-footer::after {
+    animation: none;
+  }
+}
+[data-dark="true"] footer.site-footer::after {
+  background-image:
+    linear-gradient(#181818, rgb(24 24 24 / 0%) 50%),
+    linear-gradient(90deg, rgb(20 21 24 / 40%), rgb(20 21 24 / 0%) 28%, rgb(20 21 24 / 0%) 72%, rgb(20 21 24 / 40%)),
+    linear-gradient(rgb(20 21 24 / 54%), rgb(20 21 24 / 54%)),
+    var(--waves);
 }
 .site-footer .sf-wrap {
-  min-height: 200px;
-  display: flex;
-  align-items: center;
-  padding: 36px max(40px, calc((100% - 1000px) / 2));
+  position: relative;
+  padding: 44px max(40px, calc((100% - 1000px) / 2)) 40px;
 }
 .site-footer .sf-top {
-  flex: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -449,12 +492,12 @@ footer.site-footer.background:before {
   gap: 8px;
   height: 36px;
   min-width: 36px;
-  border: 1px solid rgb(255 255 255 / 14%);
+  border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 999px;
-  background: rgb(255 255 255 / 4%);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  color: rgb(255 255 255 / 78%) !important;
+  background: rgb(20 21 24 / 35%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: rgb(255 255 255 / 80%) !important;
   font-size: 13px;
   text-decoration: none;
   white-space: nowrap;
@@ -480,14 +523,14 @@ footer.site-footer.background:before {
 .site-footer .sf-link:hover {
   color: #fff !important;
   border-color: rgb(255 255 255 / 45%);
-  background: rgb(255 255 255 / 9%);
+  background: rgb(255 255 255 / 10%);
 }
 .site-footer .dark-toggle {
   width: 46px;
   height: 26px;
   margin-left: 10px;
-  border: 1px solid rgb(255 255 255 / 14%);
-  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  background: rgb(20 21 24 / 35%);
 }
 .site-footer .dark-toggle:after {
   left: 13px;
@@ -498,23 +541,11 @@ footer.site-footer.background:before {
   left: calc(100% - 13px);
 }
 @media (max-width: 760px) {
-  footer.site-footer {
-    background-image:
-      linear-gradient(rgb(19 20 22 / 92%), rgb(19 20 22 / 55%) 45%, rgb(19 20 22 / 70%)),
-      var(--waves);
-    background-size: auto, 1500px auto;
-  }
   .site-footer .sf-wrap {
-    padding: 32px 20px;
+    padding: 36px 20px;
   }
   .site-footer .sf-top {
     flex-direction: column;
     align-items: flex-start;
   }
-}
-[data-dark="true"] footer.site-footer {
-  background-image:
-    linear-gradient(90deg, rgb(19 20 22 / 80%), rgb(19 20 22 / 25%) 32%, rgb(19 20 22 / 0%) 50%, rgb(19 20 22 / 25%) 68%, rgb(19 20 22 / 80%)),
-    linear-gradient(#181818, rgb(19 20 22 / 0%) 18%, rgb(19 20 22 / 0%) 86%, #131416),
-    var(--waves);
 }
