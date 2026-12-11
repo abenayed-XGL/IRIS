@@ -1,37 +1,33 @@
+---
+---
+
 /*
-  homepage hero: the anechoic chamber in black and white with the three blue beams, from the
-  full-resolution photo (images/chamber-hero*). See _includes/hero-chamber.html.
-  On computers and landscape tablets (class "is-live", set by _scripts/hero-chamber.js) the photo stays
-  on screen while you scroll and eases out from the antenna and the beams to the whole chamber.
-  Otherwise: a still photo framed on the antenna and the beams.
+  homepage hero: the anechoic chamber in black and white (see _includes/hero-chamber.html)
+  the photo is already toned to the charcoal and silver of the wave banner
 */
 .cine {
   position: relative;
-  padding: 0;
-  height: max(520px, calc(100svh - 250px));
+  /* a little shorter than the screen, so the start of the page shows below and invites scrolling,
+     but kept between about 2.2:1 and 2.6:1 wide on computers and tablets, so the photo is framed
+     the same way on every screen shape (it is never taller than 46% or shorter than 38% of its width) */
+  height: clamp(max(520px, 38vw), 100svh - 250px, max(520px, 46vw));
+  overflow: hidden;
+  isolation: isolate;
   color: #fff;
   text-align: center;
   background: #121315;
 }
 
-.cine.is-live {
-  height: calc(100svh + var(--travel, 0px));
+/* phones: as tall as the screen allows, framed on the antenna and the beams */
+@media (max-width: 600px) {
+  .cine {
+    height: max(520px, calc(100svh - 250px));
+  }
 }
 
-.cine-stage {
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.cine.is-live .cine-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-}
-
-/* the photo */
+/* the photo (images/chamber-hero*, full resolution, cropped to the front of the rack, the antenna, the
+   beams and the far wall) always fills the width on computers and tablets, so only a little of the top
+   and bottom varies */
 .cine-photo {
   position: absolute;
   inset: 0;
@@ -42,66 +38,33 @@
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
   max-width: none;
   max-height: none;
+  height: 100%;
   object-fit: cover;
-  object-position: 46% 30%;
+  object-position: 50% 44%;
 }
 
-/* moving version: laid out at the photo's own size and scaled and placed by the script */
-.cine.is-live .cine-photo img {
-  inset: auto;
-  left: 0;
-  top: 0;
-  width: 2576px;
-  height: 1932px;
-  object-fit: fill;
-  transform-origin: 0 0;
-  will-change: transform;
+@media (max-width: 600px) {
+  .cine-photo img {
+    object-position: 30% 0;
+  }
 }
 
-/* dark at the top for the title; it clears as the photo opens up */
-.cine-stage::before {
+/* keep the top dark for the text and quiet the instrument rack on the left */
+.cine::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(rgba(18, 18, 21, 0.82), rgba(18, 18, 21, 0.18) 45%, rgba(18, 18, 21, 0) 70%);
-  opacity: calc(1 - var(--p, 0));
-}
-
-/* a soft edge at the bottom, where the photo meets the page */
-.cine-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(rgba(18, 18, 21, 0) 78%, rgba(18, 18, 21, 0.6));
-}
-
-/* a small arrow at the bottom of the first screen, so it is clear there is more */
-.cine-cue {
-  display: none;
-  position: absolute;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 18px;
-  opacity: calc(1 - var(--p, 0) * 5);
-  pointer-events: none;
-}
-
-.cine.is-live .cine-cue {
-  display: block;
+  background:
+    linear-gradient(rgba(18, 18, 21, 0.82), rgba(18, 18, 21, 0.18) 45%, rgba(18, 18, 21, 0.18) 82%, rgba(18, 18, 21, 0.85)),
+    linear-gradient(to right, rgba(18, 18, 21, 0.6), rgba(18, 18, 21, 0) 20%);
 }
 
 .cine .copy {
   position: absolute;
-  opacity: calc(1 - var(--p, 0) * 1.8);
   left: 0;
   right: 0;
   top: clamp(56px, 11vh, 120px);
