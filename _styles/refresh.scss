@@ -389,8 +389,8 @@ header + .cine .copy {
   top: calc(52px + clamp(48px, 10vh, 110px));
 }
 
-/* ---------- footer: the same dark glass as the menu bar, with the lab's wave showing through it as soft
-   light (images/waves-depth.jpg, blurred and screen-blended) ---------- */
+/* ---------- footer: a slim bar of deep dark glass, with the lab's wave glowing softly through it
+   (images/waves-depth.jpg, blurred and screen-blended) ---------- */
 footer.site-footer {
   position: relative;
   display: block;
@@ -404,7 +404,7 @@ footer.site-footer {
   line-height: 1.55;
   text-align: left;
 }
-/* the glass: exactly the menu bar's tint and sheen over the page colour, with a fine highlight on top */
+/* the glass: a deep tint with the menu bar's sheen, a fine highlight on top and a dark edge below */
 footer.site-footer::before {
   content: "";
   position: absolute;
@@ -412,9 +412,9 @@ footer.site-footer::before {
   z-index: -2;
   pointer-events: none;
   background:
-    linear-gradient(rgb(255 255 255 / 7%), rgb(255 255 255 / 0%) 70%),
-    rgb(20 21 24 / 72%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%);
+    linear-gradient(rgb(255 255 255 / 6%), rgb(255 255 255 / 0%) 60%),
+    rgb(15 16 18 / 94%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), inset 0 -1px 0 rgb(0 0 0 / 40%);
 }
 /* the wave behind the glass, softened */
 footer.site-footer::after {
@@ -424,9 +424,9 @@ footer.site-footer::after {
   z-index: -1;
   pointer-events: none;
   background: var(--waves) 50% 40% / max(100%, 1500px) auto no-repeat;
-  filter: blur(4px);
+  filter: blur(3px);
   mix-blend-mode: screen;
-  opacity: 0.55;
+  opacity: 0.42;
 }
 /* a slim bar the same height and width as the menu bar, with the buttons in the middle */
 .site-footer .sf-wrap {
@@ -459,12 +459,12 @@ footer.site-footer::after {
   gap: 8px;
   height: 32px;
   min-width: 32px;
-  border: 1px solid rgb(255 255 255 / 16%);
+  border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 999px;
-  background: rgb(20 21 24 / 35%);
+  background: rgb(255 255 255 / 5%);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  color: rgb(255 255 255 / 80%) !important;
+  color: rgb(255 255 255 / 82%) !important;
   font-size: 13px;
   text-decoration: none;
   white-space: nowrap;
@@ -489,15 +489,15 @@ footer.site-footer::after {
 }
 .site-footer .sf-link:hover {
   color: #fff !important;
-  border-color: rgb(255 255 255 / 45%);
+  border-color: rgb(255 255 255 / 30%);
   background: rgb(255 255 255 / 10%);
 }
 .site-footer .dark-toggle {
   width: 44px;
   height: 24px;
   margin-left: 8px;
-  border: 1px solid rgb(255 255 255 / 16%);
-  background: rgb(20 21 24 / 35%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 5%);
 }
 .site-footer .dark-toggle:after {
   left: 13px;
@@ -508,6 +508,9 @@ footer.site-footer::after {
   left: calc(100% - 13px);
 }
 @media (max-width: 760px) {
+  footer.site-footer::after {
+    opacity: 0.3;
+  }
   .site-footer .sf-links {
     gap: 6px;
   }
