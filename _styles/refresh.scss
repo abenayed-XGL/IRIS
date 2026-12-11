@@ -218,8 +218,8 @@ header:not([data-big]) .title-text {
 }
 
 /* 9. Header and footer (Dec 2026): a slim dark glossy bar with light type, and a dark footer with the
-   lab's own waves (images/waves-depth.jpg: backgroundV3 with a glow added), in two slowly drifting
-   layers for depth. */
+   lab's own waves (images/waves-depth.jpg: backgroundV3 with a glow added), with a faint copy behind
+   for depth. */
 
 /* the bar: 52px, glossy dark glass: translucent, blurred, a faint sheen at the top and a hairline below */
 header.background:not([data-big]) {
@@ -384,7 +384,7 @@ header + .cine .copy {
   top: calc(52px + clamp(48px, 10vh, 110px));
 }
 
-/* ---------- footer: the lab's waves, centred, in two layers that drift slowly in opposite directions ---------- */
+/* ---------- footer: the lab's waves, centred and still, with a faint softer copy behind for depth ---------- */
 footer.site-footer {
   position: relative;
   display: block;
@@ -403,7 +403,7 @@ footer.site-footer::before,
 footer.site-footer::after {
   content: "";
   position: absolute;
-  inset: -14% -12%;
+  inset: 0;
   pointer-events: none;
   background-repeat: no-repeat;
 }
@@ -415,7 +415,6 @@ footer.site-footer::before {
   opacity: 0.45;
   filter: blur(4px);
   transform: scale(1.18);
-  animation: sf-far 26s ease-in-out infinite alternate;
 }
 /* near layer: the waves themselves, evenly darkened at both sides and along the top */
 footer.site-footer::after {
@@ -427,23 +426,6 @@ footer.site-footer::after {
     var(--waves);
   background-size: auto, auto, auto, cover;
   background-position: 0 0, 0 0, 0 0, 50% 46%;
-  animation: sf-near 18s ease-in-out infinite alternate;
-}
-@keyframes sf-near {
-  0% { transform: translate3d(-6%, 0, 0); }
-  50% { transform: translate3d(0, -3%, 0); }
-  100% { transform: translate3d(6%, 0, 0); }
-}
-@keyframes sf-far {
-  0% { transform: scale(1.18) translate3d(7%, 2%, 0); }
-  50% { transform: scale(1.22) translate3d(0, -2%, 0); }
-  100% { transform: scale(1.18) translate3d(-7%, 2%, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  footer.site-footer::before,
-  footer.site-footer::after {
-    animation: none;
-  }
 }
 [data-dark="true"] footer.site-footer::after {
   background-image:
