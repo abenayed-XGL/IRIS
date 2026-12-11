@@ -220,18 +220,20 @@ header:not([data-big]) .title-text {
 /* 9. Header and footer (Dec 2026): a slim translucent bar with light type, and an organised footer.
    Inspired by Apple, Google and IBM sites: thin text, no boxes, one quiet accent. */
 
-/* the bar: 52px, the lab's waves darkened to a quiet texture, a hairline at the bottom */
+/* the bar: 52px, glossy dark glass: translucent, blurred, a faint sheen at the top and a hairline below */
 header.background:not([data-big]) {
   min-height: 52px;
   padding: 0 28px;
   gap: 0 24px;
-  background: #141518;
-  box-shadow: 0 1px 0 rgb(255 255 255 / 7%);
+  background:
+    linear-gradient(rgb(255 255 255 / 7%), rgb(255 255 255 / 0%) 70%),
+    rgb(20 21 24 / 86%);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 9%), 0 8px 24px rgb(0 0 0 / 12%);
 }
-header.background:not([data-big]):before,
-footer.site-footer.background:before {
-  background-image: linear-gradient(rgb(18 19 22 / 76%), rgb(18 19 22 / 76%)), var(--image);
-  background-position: 50% 35%;
+header.background:not([data-big]):before {
+  display: none;
 }
 
 header:not([data-big]) .logo {
@@ -359,7 +361,34 @@ header:not([data-big]) nav > a:focus-visible {
   }
 }
 
-/* footer: the same darkened waves as the bar; the lab on the left, contact links on the right */
+/* home page: the glass bar floats over the chamber photo, which starts at the top of the screen;
+   it is clearer while over the photo (class set by _scripts/hero-chamber.js) */
+header.background:not([data-big]).over-photo {
+  background:
+    linear-gradient(rgb(255 255 255 / 8%), rgb(255 255 255 / 0%) 70%),
+    rgb(20 21 24 / 40%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 12%);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+@media (max-width: 960px) {
+  header.background:not([data-big]):has(.nav-toggle:checked) {
+    background: rgb(20 21 24 / 96%);
+  }
+}
+header + .cine {
+  margin-top: -52px;
+  height: max(572px, calc(100svh - 198px));
+}
+header + .cine .copy {
+  top: calc(52px + clamp(48px, 10vh, 110px));
+}
+
+/* footer: the lab's waves, darkened and centred on the wave band; the lab on the left, contact links on the right */
+footer.site-footer.background:before {
+  background-image: linear-gradient(rgb(18 19 22 / 70%), rgb(18 19 22 / 70%)), var(--image);
+  background-size: cover;
+  background-position: 50% 46%;
+}
 footer.site-footer {
   display: block;
   padding: 0;
@@ -373,7 +402,7 @@ footer.site-footer {
 .site-footer .sf-wrap {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 40px 28px 20px;
+  padding: 56px 28px 22px;
 }
 .site-footer .sf-top {
   display: flex;
