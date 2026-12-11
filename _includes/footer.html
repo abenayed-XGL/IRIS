@@ -1,5 +1,5 @@
 {% comment %}
-  Site footer: the lab on the left; email, Google Scholar, ORCID, Lab members and the dark-mode switch on
+  Site footer, as wide as the menu bar: the lab name and HKUST on the left; email, Google Scholar, ORCID, Lab members and the dark-mode switch on
   the right, over the lab's waves (images/waves-depth.jpg, the header wave image with a soft glow added),
   with a faint softer copy behind it for depth.
   Styles in _styles/refresh.scss (section 9). Contact links come from "links" in _config.yaml.
@@ -8,12 +8,8 @@
   <div class="sf-wrap">
     <div class="sf-top">
       <div class="sf-brand">
-        <img src="{{ "images/logo.png" | relative_url }}" alt="">
-        <div>
-          <span class="sf-name">{{ site.title }}</span>
-          Department of Electronic and Computer Engineering<br>
-          The Hong Kong University of Science and Technology
-        </div>
+        <span class="sf-name">{{ site.title }}</span>
+        The Hong Kong University of Science and Technology
       </div>
       <div class="sf-links">
         {% if site.links.email %}
@@ -30,7 +26,6 @@
           href="https://members.iris-lab.org"
           target="_blank"
           rel="noopener nofollow"
-          data-tooltip="Inventory and equipment booking (sign-in required)"
         ><i class="fa-solid fa-lock"></i><span>Lab members</span></a>
         <input
           type="checkbox"
