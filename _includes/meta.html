@@ -20,9 +20,8 @@
 
 {% assign subtitle = site.subtitle %}
 
-{% comment %} each page can set its own description; the site description (prefixed with the subtitle) is the fallback {% endcomment %}
 {% assign description = page.description | default: site.description %}
-{% if site.subtitle and page.description == nil %}
+{% if site.subtitle %}
   {% capture description -%}
     {{ site.subtitle }}. {{ description }}
   {%- endcapture %}
@@ -103,47 +102,3 @@
 </script>
 
 <link rel="alternate" type="application/rss+xml" href="{{ feed }}">
-
-{% if page.url == "/" %}
-  {% comment %} tells search engines that this is a research lab at HKUST, and who leads it {% endcomment %}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ResearchOrganization",
-      "name": {{ site.title | jsonify }},
-      "alternateName": {{ site.short-title | jsonify }},
-      "url": {{ "/" | absolute_url | jsonify }},
-      "logo": {{ "images/logo.png" | absolute_url | jsonify }},
-      "image": {{ "images/share.jpg" | absolute_url | jsonify }},
-      "description": {{ site.description | jsonify }},
-      "email": {{ site.links.email | jsonify }},
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Clear Water Bay",
-        "addressLocality": "Kowloon",
-        "addressRegion": "Hong Kong",
-        "addressCountry": "HK"
-      },
-      "parentOrganization": {
-        "@type": "Organization",
-        "name": "Department of Electronic and Computer Engineering",
-        "url": "https://ece.hkust.edu.hk",
-        "parentOrganization": {
-          "@type": "CollegeOrUniversity",
-          "name": "The Hong Kong University of Science and Technology",
-          "url": "https://hkust.edu.hk"
-        }
-      },
-      "employee": {
-        "@type": "Person",
-        "name": "Ahmed Ben Ayed",
-        "jobTitle": "Assistant Professor",
-        "url": {{ "members/Ahmed_Ben_Ayed.html" | absolute_url | jsonify }},
-        "sameAs": [
-          "https://orcid.org/{{ site.links.orcid }}",
-          "https://scholar.google.com/citations?user={{ site.links.google-scholar }}"
-        ]
-      }
-    }
-  </script>
-{% endif %}

@@ -3,7 +3,6 @@ title: Contact
 nav:
   order: 6
   tooltip: Email, address, and location
-description: "Contact the IRIS Lab at HKUST: email Prof. Ahmed Ben Ayed, find us at Clear Water Bay, Hong Kong, or arrange a visit to the lab."
 ---
 
 # {% include icon.html icon="fa-regular fa-envelope" %} Contact

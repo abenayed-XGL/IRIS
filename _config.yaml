@@ -7,10 +7,6 @@ header: images/backgroundV3.jpg
 footer: images/backgroundV3.jpg
 proofer: false
 
-# visitor statistics (Cloudflare Web Analytics, no cookies): off until a token is added; see _includes/analytics.html
-# analytics:
-#   cloudflare: paste-token-here
-
 # site social media and other links
 links:
   email: eebenayed@ust.hk

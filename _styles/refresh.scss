@@ -298,7 +298,7 @@ header:not([data-big]) nav > a:focus-visible {
 }
 
 /* full lab name only when there is room for it beside the menu */
-@media (max-width: 1360px) {
+@media (max-width: 1200px) {
   header:not([data-big]) .title-full {
     display: none;
   }
@@ -308,7 +308,7 @@ header:not([data-big]) nav > a:focus-visible {
 }
 
 /* narrower screens: the menu folds into a button */
-@media (max-width: 1080px) {
+@media (max-width: 960px) {
   header.background:not([data-big]) {
     padding: 0 16px;
     justify-content: flex-end;
@@ -370,7 +370,7 @@ header.background:not([data-big]).over-photo {
   box-shadow: 0 1px 0 rgb(255 255 255 / 12%);
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
-@media (max-width: 1080px) {
+@media (max-width: 960px) {
   header.background:not([data-big]):has(.nav-toggle:checked) {
     background: rgb(20 21 24 / 96%);
   }
@@ -429,7 +429,7 @@ footer.site-footer::before {
   justify-content: center;
   align-items: center;
 }
-@media (max-width: 1080px) {
+@media (max-width: 960px) {
   .site-footer .sf-wrap {
     padding: 0 16px;
   }

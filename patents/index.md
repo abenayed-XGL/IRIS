@@ -3,7 +3,6 @@ title: Patents
 nav:
   order: 2.5
   tooltip: Patents and patent applications
-description: "Patents and patent applications from the IRIS Lab at HKUST on RF test and measurement, transmitter linearization, and antenna array calibration."
 ---
 
 # {% include icon.html icon="fa-solid fa-certificate" %} Patents
