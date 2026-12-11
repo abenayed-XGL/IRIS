@@ -1,26 +1,92 @@
 ---
 ---
 
-/* Publications: links to each year's heading */
-.pub-years {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 6px 20px;
-  margin: 4px 0 20px;
-  font-size: 0.95rem;
-}
-.pub-years a {
-  padding: 0;
-  color: var(--gray);
-  text-decoration: none;
-  font-variant-numeric: tabular-nums;
-}
-.pub-years a:hover {
-  color: var(--primary);
-}
-
 /* two-column cards: never wider than the text column on phones */
 .home-cards[data-cols="2"] {
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+
+/* Research: the lab photo and the table of main instruments */
+.lab-photo {
+  margin: 28px 0 0;
+}
+.lab-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.lab-photo figcaption {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  text-align: left;
+  color: var(--gray);
+}
+table.lab-specs {
+  width: 100%;
+  margin: 36px 0 12px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+table.lab-specs th,
+table.lab-specs td {
+  padding: 12px 20px 12px 0;
+  border: none;
+  border-bottom: 1px solid var(--light-gray);
+  vertical-align: top;
+}
+table.lab-specs th {
+  padding-top: 0;
+  border-bottom-color: var(--gray);
+  font-size: 0.85rem;
+  font-weight: var(--semi-bold);
+  color: var(--gray);
+}
+table.lab-specs td:first-child {
+  font-weight: var(--semi-bold);
+}
+table.lab-specs td:nth-child(2) {
+  white-space: nowrap;
+}
+table.lab-specs td:last-child {
+  padding-right: 0;
+  color: var(--dark-gray);
+}
+/* phones: the photo runs the full width of the screen, and each instrument becomes a short block
+   (name and model, then specifications) */
+@media (max-width: 700px) {
+  .lab-photo img {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    border-radius: 0;
+  }
+  table.lab-specs thead {
+    display: none;
+  }
+  table.lab-specs,
+  table.lab-specs tbody,
+  table.lab-specs tr,
+  table.lab-specs td {
+    display: block;
+  }
+  table.lab-specs tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--light-gray);
+  }
+  table.lab-specs td {
+    padding: 0;
+    border: none;
+  }
+  table.lab-specs td:nth-child(2) {
+    white-space: normal;
+    color: var(--gray);
+  }
+  table.lab-specs td:last-child {
+    margin-top: 2px;
+  }
 }
