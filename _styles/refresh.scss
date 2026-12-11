@@ -218,7 +218,8 @@ header:not([data-big]) .title-text {
 }
 
 /* 9. Header and footer (Dec 2026): a slim dark glossy bar with light type, and a dark footer with the
-   lab's own waves (images/waves-depth.jpg: backgroundV3 with a glow added), fading into the page above. */
+   lab's own waves (images/waves-depth.jpg: backgroundV3 with a glow added), with a faint copy behind
+   for depth. */
 
 /* the bar: 52px, glossy dark glass: translucent, blurred, a faint sheen at the top and a hairline below */
 header.background:not([data-big]) {
@@ -383,30 +384,41 @@ header + .cine .copy {
   top: calc(52px + clamp(48px, 10vh, 110px));
 }
 
-/* ---------- footer: the lab's waves, centred and still; the top fades softly into the page above ---------- */
+/* ---------- footer: the lab's waves, centred and still, with a faint softer copy behind for depth ---------- */
 footer.site-footer {
-  --sf-fade: 130px;
   position: relative;
   display: block;
   padding: 0;
   overflow: hidden;
   isolation: isolate;
   box-shadow: none;
-  background: none;
+  background: #141518;
   color: rgb(255 255 255 / 60%);
   font-size: 13px;
   line-height: 1.55;
   text-align: left;
 }
-/* the waves, evenly darkened at both sides and along the top; an eased mask over the first --sf-fade
-   pixels lets the page colour (white, or #181818 in dark mode) run into them with no visible edge */
+/* far layer: the same waves, larger, soft and faint, for depth */
+footer.site-footer::before,
 footer.site-footer::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
   background-repeat: no-repeat;
+}
+footer.site-footer::before {
+  z-index: -2;
+  background-image: var(--waves);
+  background-size: cover;
+  background-position: 50% 44%;
+  opacity: 0.45;
+  filter: blur(4px);
+  transform: scale(1.18);
+}
+/* near layer: the waves themselves, evenly darkened at both sides and along the top */
+footer.site-footer::after {
+  z-index: -1;
   background-image:
     linear-gradient(rgb(20 21 24 / 80%), rgb(20 21 24 / 0%) 50%),
     linear-gradient(90deg, rgb(20 21 24 / 40%), rgb(20 21 24 / 0%) 28%, rgb(20 21 24 / 0%) 72%, rgb(20 21 24 / 40%)),
@@ -414,21 +426,6 @@ footer.site-footer::after {
     var(--waves);
   background-size: auto, auto, auto, cover;
   background-position: 0 0, 0 0, 0 0, 50% 46%;
-  --sf-mask: linear-gradient(
-    rgb(0 0 0 / 0%),
-    rgb(0 0 0 / 3%) calc(var(--sf-fade) * 0.1),
-    rgb(0 0 0 / 10%) calc(var(--sf-fade) * 0.2),
-    rgb(0 0 0 / 21%) calc(var(--sf-fade) * 0.3),
-    rgb(0 0 0 / 35%) calc(var(--sf-fade) * 0.4),
-    rgb(0 0 0 / 50%) calc(var(--sf-fade) * 0.5),
-    rgb(0 0 0 / 65%) calc(var(--sf-fade) * 0.6),
-    rgb(0 0 0 / 79%) calc(var(--sf-fade) * 0.7),
-    rgb(0 0 0 / 90%) calc(var(--sf-fade) * 0.8),
-    rgb(0 0 0 / 97%) calc(var(--sf-fade) * 0.9),
-    #000 var(--sf-fade)
-  );
-  -webkit-mask-image: var(--sf-mask);
-  mask-image: var(--sf-mask);
 }
 [data-dark="true"] footer.site-footer::after {
   background-image:
@@ -439,7 +436,7 @@ footer.site-footer::after {
 }
 .site-footer .sf-wrap {
   position: relative;
-  padding: calc(var(--sf-fade) * 0.72) max(40px, calc((100% - 1000px) / 2)) 40px;
+  padding: 44px max(40px, calc((100% - 1000px) / 2)) 40px;
 }
 .site-footer .sf-top {
   display: flex;
@@ -528,11 +525,8 @@ footer.site-footer::after {
   left: calc(100% - 13px);
 }
 @media (max-width: 760px) {
-  footer.site-footer {
-    --sf-fade: 90px;
-  }
   .site-footer .sf-wrap {
-    padding: calc(var(--sf-fade) * 0.72) 20px 36px;
+    padding: 36px 20px;
   }
   .site-footer .sf-top {
     flex-direction: column;
