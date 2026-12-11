@@ -217,8 +217,8 @@ header:not([data-big]) .title-text {
   }
 }
 
-/* 9. Header and footer (Dec 2026): a slim dark glossy bar with light type at the top, and a slim bar
-   of the same size at the bottom showing the lab's original waves under a light layer of the same glass. */
+/* 9. Header and footer (Dec 2026): a slim bar of dark glossy glass with light type at the top, and a bar
+   of the same glass and size at the bottom with the contact buttons. */
 
 /* the bar: 52px, glossy dark glass: translucent, blurred, a faint sheen at the top and a hairline below */
 header.background:not([data-big]) {
@@ -389,34 +389,21 @@ header + .cine .copy {
   top: calc(52px + clamp(48px, 10vh, 110px));
 }
 
-/* ---------- footer: the lab's waves seen through frosted dark glass, as wide as the menu bar.
-   images/footer-waves.jpg is the original wave image (backgroundV3.jpg) at 60% of its height, so a full
-   sweep of the wave crosses the bar, with its grey haze darkened so the silver strands stand out
-   (levels: black point 38, gamma 1.5) and frosted (Gaussian blur 2.7px, saturation x1.4). ---------- */
+/* ---------- footer: the same dark glass as the menu bar (same tint, sheen and size), with the buttons
+   in the middle, so the top and bottom of every page match ---------- */
 footer.site-footer {
   position: relative;
   display: block;
   padding: 0;
   overflow: hidden;
   isolation: isolate;
-  background: #0d0e10;
+  background: none;
   box-shadow: 0 -8px 24px rgb(0 0 0 / 10%);
   color: rgb(255 255 255 / 60%);
   font-size: 13px;
   line-height: 1.55;
   text-align: left;
 }
-/* the waves, as wide as the bar (at least 1200px, centred), the middle of the sweep in view */
-footer.site-footer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background: var(--waves) 50% 48% / max(100%, 1200px) auto no-repeat;
-}
-/* the glass: the menu bar's sheen, darker towards both ends, a fine highlight along the top and a dark
-   edge below (the frosted softening is built into the image, so it looks the same on every device) */
 footer.site-footer::before {
   content: "";
   position: absolute;
@@ -424,16 +411,14 @@ footer.site-footer::before {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(rgb(255 255 255 / 8%), rgb(255 255 255 / 0%) 55%),
-    linear-gradient(90deg, rgb(12 13 15 / 50%), rgb(12 13 15 / 0%) 30%, rgb(12 13 15 / 0%) 70%, rgb(12 13 15 / 50%)),
-    rgb(12 13 15 / 25%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), inset 0 -1px 0 rgb(0 0 0 / 45%);
+    linear-gradient(rgb(255 255 255 / 7%), rgb(255 255 255 / 0%) 70%),
+    rgb(20 21 24 / 92%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%);
 }
-/* a bar as wide as the menu bar and a little taller (84px), so more of the wave shows, with the buttons
-   in the middle */
+/* the same height and width as the menu bar, with the buttons in the middle */
 .site-footer .sf-wrap {
   position: relative;
-  min-height: 84px;
+  min-height: 52px;
   display: flex;
   align-items: center;
   padding: 0 28px;
