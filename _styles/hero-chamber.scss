@@ -7,10 +7,12 @@
 */
 .cine {
   position: relative;
-  /* a little shorter than the screen, so the start of the page shows below and invites scrolling,
-     but kept between about 2.2:1 and 2.6:1 wide on computers and tablets, so the photo is framed
-     the same way on every screen shape (it is never taller than 46% or shorter than 38% of its width) */
-  height: clamp(max(520px, 38vw), 100svh - 250px, max(520px, 46vw));
+  /* the photo is shown whole across the width (the rack, the antenna and the three beams), from 10% to
+     85% of its height, so the frame is always 16:9 and the photo sits in exactly the same place on every
+     computer and tablet. --bar is the height of the menu bar that floats over the top of the photo. */
+  box-sizing: content-box;
+  aspect-ratio: 16 / 9;
+  padding: var(--bar, 0px) 0 0;
   overflow: hidden;
   isolation: isolate;
   color: #fff;
@@ -18,15 +20,7 @@
   background: #121315;
 }
 
-/* phones: as tall as the screen allows, framed on the antenna and the start of the beams */
-@media (max-width: 600px) {
-  .cine {
-    height: max(520px, calc(100svh - 250px));
-  }
-}
-
-/* the photo, already cropped to the antenna, the beams and the far wall (images/chamber-hero.jpg),
-   always fills the width on computers and tablets, so only a little of the top and bottom varies */
+/* the photo: full-resolution (images/chamber-hero*, 2576 px wide), always the full width */
 .cine-photo {
   position: absolute;
   inset: 0;
@@ -35,22 +29,32 @@
 
 .cine-photo img {
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: var(--bar, 0px);
   width: 100%;
+  height: auto;
   max-width: none;
   max-height: none;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 40%;
+  transform: translateY(-10%);
 }
 
-@media (max-width: 600px) {
+/* phones: the title sits on the dark top and the whole scene (same framing) sits below it, faded in */
+@media (max-width: 760px) {
+  .cine {
+    aspect-ratio: auto;
+    height: calc(220px + 63.75vw);
+  }
+
   .cine-photo img {
-    object-position: 15% 0;
+    top: auto;
+    bottom: 0;
+    transform: translateY(15%);
+    -webkit-mask-image: linear-gradient(transparent, #000 30%);
+    mask-image: linear-gradient(transparent, #000 30%);
   }
 }
 
-/* keep the top dark for the text and quiet the instrument rack on the left */
+/* keep the top dark for the text; the rack on the left stays visible */
 .cine::after {
   content: "";
   position: absolute;
@@ -58,8 +62,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(rgba(18, 18, 21, 0.82), rgba(18, 18, 21, 0.18) 45%, rgba(18, 18, 21, 0.18) 82%, rgba(18, 18, 21, 0.85)),
-    linear-gradient(to right, rgba(18, 18, 21, 0.6), rgba(18, 18, 21, 0) 20%);
+    linear-gradient(rgba(18, 18, 21, 0.82), rgba(18, 18, 21, 0.18) 45%, rgba(18, 18, 21, 0.12) 86%, rgba(18, 18, 21, 0.6)),
+    linear-gradient(to right, rgba(18, 18, 21, 0.25), rgba(18, 18, 21, 0) 16%);
 }
 
 .cine .copy {

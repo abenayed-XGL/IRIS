@@ -2,8 +2,9 @@
   Homepage hero: the IRIS anechoic chamber in black and white, with three blue beams lighting the
   absorbers from the antenna, and the lab name and mission line.
   Used when a page sets "hero: chamber" in its front matter. Styles in _styles/hero-chamber.scss.
-  The photo is pre-cropped to the antenna, the beams and the far wall. The browser picks the smallest
-  WebP that is sharp enough for the screen (800, 1200 or 1626 px wide); older browsers get the JPEG.
+  The photo is the full-resolution original (2576 px wide), shown whole across the width. The browser
+  picks the smallest WebP that is sharp enough for the screen (1000 to 2576 px wide); older browsers
+  get the JPEG.
 {% endcomment %}
 {% assign photo = page.hero-image | default: "images/chamber-hero.jpg" %}
 <section class="cine">
@@ -12,8 +13,8 @@
       {% assign stem = photo | remove: ".jpg" %}
       <source
         type="image/webp"
-        srcset="{{ stem | append: '-800.webp' | relative_url }} 800w, {{ stem | append: '-1200.webp' | relative_url }} 1200w, {{ stem | append: '-1626.webp' | relative_url }} 1626w"
-        sizes="(max-width: 600px) 170vw, 100vw"
+        srcset="{{ stem | append: '-1000.webp' | relative_url }} 1000w, {{ stem | append: '-1600.webp' | relative_url }} 1600w, {{ stem | append: '-2000.webp' | relative_url }} 2000w, {{ stem | append: '-2576.webp' | relative_url }} 2576w"
+        sizes="100vw"
       >
     {% endunless %}
     <img src="{{ photo | relative_url }}" alt="" fetchpriority="high">

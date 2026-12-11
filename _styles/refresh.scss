@@ -377,17 +377,18 @@ header.background:not([data-big]).over-photo {
   }
 }
 header + .cine {
+  --bar: 52px;
   margin-top: -52px;
-  /* the same height rule as in hero-chamber.scss, plus the 52px that sit under the bar */
-  height: calc(52px + clamp(max(520px, 38vw), 100svh - 250px, max(520px, 46vw)));
 }
-@media (max-width: 600px) {
-  header + .cine {
-    height: max(572px, calc(100svh - 198px));
+@media (min-width: 761px) {
+  header + .cine .copy {
+    top: calc(52px + 3vw);
   }
 }
-header + .cine .copy {
-  top: calc(52px + clamp(48px, 10vh, 110px));
+@media (max-width: 760px) {
+  header + .cine .copy {
+    top: calc(52px + clamp(40px, 8vh, 80px));
+  }
 }
 
 /* ---------- footer: the lab's waves, centred and still, with a faint softer copy behind for depth ---------- */
