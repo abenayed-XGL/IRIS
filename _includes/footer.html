@@ -9,13 +9,13 @@
     <div class="sf-top">
       <div class="sf-links">
         {% if site.links.email %}
-          <a class="sf-link" href="mailto:{{ site.links.email }}" aria-label="Email" data-tooltip="Email"><i class="fa-solid fa-envelope"></i><span>Email</span></a>
+          <a class="sf-link" href="mailto:{{ site.links.email }}" aria-label="Email"><i class="fa-solid fa-envelope"></i><span>Email</span></a>
         {% endif %}
         {% if site.links.google-scholar %}
-          <a class="sf-link" href="https://scholar.google.com/citations?user={{ site.links.google-scholar }}" aria-label="Google Scholar" data-tooltip="Google Scholar"><i class="fa-brands fa-google"></i><span>Google Scholar</span></a>
+          <a class="sf-link" href="https://scholar.google.com/citations?user={{ site.links.google-scholar }}" aria-label="Google Scholar"><i class="fa-brands fa-google"></i><span>Google Scholar</span></a>
         {% endif %}
         {% if site.links.orcid %}
-          <a class="sf-link" href="https://orcid.org/{{ site.links.orcid }}" aria-label="ORCID" data-tooltip="ORCID"><i class="fa-brands fa-orcid"></i><span>ORCID</span></a>
+          <a class="sf-link" href="https://orcid.org/{{ site.links.orcid }}" aria-label="ORCID"><i class="fa-brands fa-orcid"></i><span>ORCID</span></a>
         {% endif %}
         <a
           class="sf-link sf-members"
@@ -27,7 +27,7 @@
         <input
           type="checkbox"
           class="dark-toggle"
-          data-tooltip="Dark mode"
+         
           aria-label="toggle dark mode"
           oninput="onDarkToggleChange(event)"
         >
