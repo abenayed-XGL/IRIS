@@ -2,19 +2,20 @@
   Homepage hero: the IRIS anechoic chamber in black and white, with three blue beams lighting the
   absorbers from the antenna, and the lab name and mission line.
   Used when a page sets "hero: chamber" in its front matter. Styles in _styles/hero-chamber.scss.
-  The photo is the full-resolution original (2576 px wide), shown whole across the width. The browser
-  picks the smallest WebP that is sharp enough for the screen (1000 to 2576 px wide); older browsers
-  get the JPEG.
+  The photo is the full-resolution original (2576 px wide). On computers it stays on screen while you
+  scroll and eases out from the antenna and the beams to the whole chamber (_scripts/hero-chamber.js).
+  The browser picks the smallest WebP that is sharp enough for the screen; older browsers get the JPEG.
 {% endcomment %}
 {% assign photo = page.hero-image | default: "images/chamber-hero.jpg" %}
 <section class="cine">
+  <div class="cine-stage">
   <picture class="cine-photo" aria-hidden="true">
     {% unless page.hero-image %}
       {% assign stem = photo | remove: ".jpg" %}
       <source
         type="image/webp"
         srcset="{{ stem | append: '-1000.webp' | relative_url }} 1000w, {{ stem | append: '-1600.webp' | relative_url }} 1600w, {{ stem | append: '-2000.webp' | relative_url }} 2000w, {{ stem | append: '-2576.webp' | relative_url }} 2576w"
-        sizes="100vw"
+        sizes="(max-aspect-ratio: 1/1) 220vw, 130vw"
       >
     {% endunless %}
     <img src="{{ photo | relative_url }}" alt="" fetchpriority="high">
@@ -22,5 +23,7 @@
   <div class="copy">
     <h1>{{ site.title }}</h1>
     {% if page.hero-text %}<p>{{ page.hero-text }}</p>{% endif %}
+  </div>
+  <span class="cine-cue" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
   </div>
 </section>

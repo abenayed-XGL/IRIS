@@ -1,26 +1,37 @@
----
----
-
 /*
-  homepage hero: the anechoic chamber in black and white (see _includes/hero-chamber.html)
-  the photo is already toned to the charcoal and silver of the wave banner
+  homepage hero: the anechoic chamber in black and white with the three blue beams, from the
+  full-resolution photo (images/chamber-hero*). See _includes/hero-chamber.html.
+  On computers and landscape tablets (class "is-live", set by _scripts/hero-chamber.js) the photo stays
+  on screen while you scroll and eases out from the antenna and the beams to the whole chamber.
+  Otherwise: a still photo framed on the antenna and the beams.
 */
 .cine {
   position: relative;
-  /* the photo is shown whole across the width (the rack, the antenna and the three beams), from 10% to
-     85% of its height, so the frame is always 16:9 and the photo sits in exactly the same place on every
-     computer and tablet. --bar is the height of the menu bar that floats over the top of the photo. */
-  box-sizing: content-box;
-  aspect-ratio: 16 / 9;
-  padding: var(--bar, 0px) 0 0;
-  overflow: hidden;
-  isolation: isolate;
+  padding: 0;
+  height: max(520px, calc(100svh - 250px));
   color: #fff;
   text-align: center;
   background: #121315;
 }
 
-/* the photo: full-resolution (images/chamber-hero*, 2576 px wide), always the full width */
+.cine.is-live {
+  height: calc(100svh + var(--travel, 0px));
+}
+
+.cine-stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cine.is-live .cine-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+/* the photo */
 .cine-photo {
   position: absolute;
   inset: 0;
@@ -29,45 +40,68 @@
 
 .cine-photo img {
   position: absolute;
-  left: 0;
-  top: var(--bar, 0px);
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   max-width: none;
   max-height: none;
-  transform: translateY(-10%);
+  object-fit: cover;
+  object-position: 46% 30%;
 }
 
-/* phones: the title sits on the dark top and the whole scene (same framing) sits below it, faded in */
-@media (max-width: 760px) {
-  .cine {
-    aspect-ratio: auto;
-    height: calc(220px + 63.75vw);
-  }
-
-  .cine-photo img {
-    top: auto;
-    bottom: 0;
-    transform: translateY(15%);
-    -webkit-mask-image: linear-gradient(transparent, #000 30%);
-    mask-image: linear-gradient(transparent, #000 30%);
-  }
+/* moving version: laid out at the photo's own size and scaled and placed by the script */
+.cine.is-live .cine-photo img {
+  inset: auto;
+  left: 0;
+  top: 0;
+  width: 2576px;
+  height: 1932px;
+  object-fit: fill;
+  transform-origin: 0 0;
+  will-change: transform;
 }
 
-/* keep the top dark for the text; the rack on the left stays visible */
-.cine::after {
+/* dark at the top for the title; it clears as the photo opens up */
+.cine-stage::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(rgba(18, 18, 21, 0.82), rgba(18, 18, 21, 0.18) 45%, rgba(18, 18, 21, 0.12) 86%, rgba(18, 18, 21, 0.6)),
-    linear-gradient(to right, rgba(18, 18, 21, 0.25), rgba(18, 18, 21, 0) 16%);
+  background: linear-gradient(rgba(18, 18, 21, 0.82), rgba(18, 18, 21, 0.18) 45%, rgba(18, 18, 21, 0) 70%);
+  opacity: calc(1 - var(--p, 0));
+}
+
+/* a soft edge at the bottom, where the photo meets the page */
+.cine-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(18, 18, 21, 0) 78%, rgba(18, 18, 21, 0.6));
+}
+
+/* a small arrow at the bottom of the first screen, so it is clear there is more */
+.cine-cue {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  opacity: calc(1 - var(--p, 0) * 5);
+  pointer-events: none;
+}
+
+.cine.is-live .cine-cue {
+  display: block;
 }
 
 .cine .copy {
   position: absolute;
+  opacity: calc(1 - var(--p, 0) * 1.8);
   left: 0;
   right: 0;
   top: clamp(56px, 11vh, 120px);

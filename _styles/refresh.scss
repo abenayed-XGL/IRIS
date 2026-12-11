@@ -379,16 +379,13 @@ header.background:not([data-big]).over-photo {
 header + .cine {
   --bar: 52px;
   margin-top: -52px;
+  height: max(572px, calc(100svh - 198px));
 }
-@media (min-width: 761px) {
-  header + .cine .copy {
-    top: calc(52px + 3vw);
-  }
+header + .cine.is-live {
+  height: calc(100svh + var(--travel, 0px));
 }
-@media (max-width: 760px) {
-  header + .cine .copy {
-    top: calc(52px + clamp(40px, 8vh, 80px));
-  }
+header + .cine .copy {
+  top: calc(52px + clamp(48px, 10vh, 110px));
 }
 
 /* ---------- footer: the lab's waves, centred and still, with a faint softer copy behind for depth ---------- */
