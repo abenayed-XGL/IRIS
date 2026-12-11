@@ -6,21 +6,19 @@
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 }
 
-/* ---------- Facilities page (facilities/index.md): the lab's own photos on black, each capability with
-   a large heading, one line and its key figures ---------- */
+/* ---------- Facilities page (facilities/index.md): a short introduction, then each capability with a
+   large heading, one line and one of the lab's own photos, on black ---------- */
 section.background:has(> .fac) {
   background: #000;
 }
 .fac {
   --fac-text: #f5f5f7;
   --fac-muted: #a1a1a6;
-  --fac-tile: #161617;
   --fac-radius: 28px;
-  --fac-gap: 20px;
   background: #000;
   color: var(--fac-text);
   text-align: center;
-  padding-bottom: clamp(96px, 11vw, 150px);
+  padding: 0 24px clamp(96px, 11vw, 150px);
 }
 .fac :where(h1, h2) {
   margin: 0;
@@ -30,6 +28,10 @@ section.background:has(> .fac) {
   font-weight: 600;
   text-align: center;
   text-transform: none;
+  text-wrap: balance;
+}
+.fac p {
+  text-align: center;
   text-wrap: balance;
 }
 .fac img {
@@ -44,27 +46,38 @@ section.background:has(> .fac) {
   display: block;
   height: 100%;
 }
-
-/* opening: the title on black, then the chamber edge to edge */
-.fac-hero {
-  padding-top: clamp(44px, 5vw, 72px);
+.fac .nw {
+  white-space: nowrap;
 }
-.fac-hero h1 {
+
+/* opening: the title and the introduction */
+.fac-intro {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: clamp(64px, 8vw, 112px);
+}
+.fac-intro h1 {
   font-size: clamp(3.4rem, 8.5vw, 7.25rem);
   line-height: 1;
   letter-spacing: -0.035em;
 }
-.fac-hero-photo {
-  height: clamp(300px, 50vw, 78vh);
-  margin-top: clamp(28px, 3.4vw, 48px);
-}
-.fac-hero-photo img {
-  object-position: 50% 62%;
+.fac-intro p {
+  margin: clamp(24px, 3vw, 36px) auto 0;
+  color: var(--fac-muted);
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
 }
 
 /* each capability */
 .fac-chapter {
-  padding: clamp(96px, 12vw, 168px) 24px 0;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-top: clamp(96px, 12vw, 168px);
+}
+.fac-intro + .fac-chapter {
+  padding-top: clamp(80px, 9vw, 128px);
 }
 .fac-head {
   max-width: 980px;
@@ -78,105 +91,25 @@ section.background:has(> .fac) {
 .fac-head p {
   max-width: 36em;
   margin: 18px auto 0;
-  text-align: center;
   color: var(--fac-muted);
   font-size: clamp(1.15rem, 1.6vw, 1.45rem);
   font-weight: 500;
   line-height: 1.4;
-  text-wrap: balance;
-}
-.fac-wrap,
-.fac-bento {
-  max-width: 1160px;
-  margin: 0 auto;
 }
 .fac-tile {
-  position: relative;
   overflow: hidden;
   border-radius: var(--fac-radius);
-  background: var(--fac-tile);
+  background: #161617;
 }
-
-/* MIMO: the rack tall on the left; the transmitter and the two figures on the right */
-.fac-bento {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: var(--fac-gap);
+.fac-chamber {
+  aspect-ratio: 16 / 9;
 }
-.fac-tall {
-  grid-row: span 2;
+.fac-chamber img {
+  object-position: 50% 62%;
 }
-/* the rack follows the height of the right column instead of setting it */
-.fac-tall picture {
-  position: absolute;
-  inset: 0;
-}
-.fac-tall img {
-  object-position: 50% 0;
-}
-.fac-wide {
-  aspect-ratio: 1.28;
-}
-.fac-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--fac-gap);
-  margin: 0;
-}
-
-/* a figure: the number large, its meaning under it */
-.fac-stat {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  margin: 0;
-}
-.fac-stat dd {
-  margin: 0;
-  font-size: clamp(3.4rem, 6.2vw, 5.4rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  font-variant-numeric: lining-nums;
-}
-.fac-stat dd small {
-  margin-left: 0.1em;
-  font-size: 0.4em;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.fac-stat dt {
-  margin-top: 12px;
-  color: var(--fac-muted);
-  font-size: 1.05rem;
-  font-weight: 500;
-  line-height: 1.35;
-}
-.fac-tile.fac-stat {
-  justify-content: flex-end;
-  min-height: 220px;
-  padding: 30px 32px 30px;
-  text-align: left;
-}
-.fac .nw {
-  white-space: nowrap;
-}
-
-/* generation and analysis: one wide photo, the two figures under it */
-.fac-pano {
+.fac-bench {
   aspect-ratio: 2.2;
 }
-.fac-figures {
-  display: flex;
-  justify-content: center;
-  gap: clamp(56px, 12vw, 180px);
-  margin: clamp(44px, 5vw, 64px) 0 0;
-}
-.fac-figures .fac-stat dd {
-  font-size: clamp(3.8rem, 8vw, 6.5rem);
-}
-
-/* load-pull: the bench from above */
 .fac-top {
   aspect-ratio: 1.6;
 }
@@ -207,42 +140,22 @@ section.background:has(> .fac) {
 @media (max-width: 734px) {
   .fac {
     --fac-radius: 20px;
-    --fac-gap: 12px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
   .fac-chapter {
-    padding: 88px 16px 0;
+    padding-top: 88px;
   }
-  .fac-bento {
-    grid-template-columns: minmax(0, 1fr);
+  .fac-chamber {
+    aspect-ratio: 1.1;
   }
-  .fac-wide {
-    order: 1;
-  }
-  .fac-pair {
-    order: 2;
-  }
-  .fac-tall {
-    order: 3;
-    grid-row: auto;
-    aspect-ratio: 4 / 5;
-  }
-  .fac-hero-photo {
-    height: 112vw;
-  }
-  .fac-hero-photo img {
+  .fac-chamber img {
     object-position: 38% 60%;
   }
-  .fac-tile.fac-stat {
-    min-height: 150px;
-    padding: 20px 20px 22px;
-  }
-  .fac-tile.fac-stat dt {
-    font-size: 0.95rem;
-  }
-  .fac-pano {
-    aspect-ratio: 1.6;
+  .fac-bench {
+    aspect-ratio: 1.5;
   }
   .fac-top {
-    aspect-ratio: 1.25;
+    aspect-ratio: 1.2;
   }
 }
