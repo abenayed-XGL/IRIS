@@ -4,6 +4,7 @@ nav:
   order: 0
 hero: chamber
 hero-text: Physical-layer technologies for next-generation wireless and satellite communications
+description: "The IRIS Lab at HKUST, led by Prof. Ahmed Ben Ayed, develops RF circuits and systems, antenna arrays, signal processing, and test and measurement for next-generation wireless and satellite communications."
 ---
 
 ## Our Mission
@@ -35,6 +36,12 @@ Our research advances RF circuits and systems, antenna arrays, signal processing
     <span class="home-card-link">Join us</span>
   </a>
 </div>
+
+## Latest News
+
+{% include news-list.html limit=3 %}
+
+[All news](/news)
 
 ## Our Approach
 

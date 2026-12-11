@@ -1,3 +1,9 @@
-<!--
-  put your analytics (e.g. Google Analytics) tracking code here
--->
+{% comment %}
+  Visitor statistics with Cloudflare Web Analytics: free, no cookies, no tracking of individual visitors.
+  Off until a token is set in _config.yaml (analytics: cloudflare: <token>). To get a token: Cloudflare
+  dashboard > Analytics & Logs > Web Analytics > Add a site > iris-lab.org, then copy the token from the
+  snippet it shows.
+{% endcomment %}
+{% if site.analytics.cloudflare %}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.analytics.cloudflare }}"}'></script>
+{% endif %}

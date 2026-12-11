@@ -1,0 +1,29 @@
+# Lab news, newest first is not required (the page sorts by date).
+# Each item: a date (YYYY-MM-DD) and one or two sentences; links use Markdown [text](address).
+
+- date: 2026-06-01
+  text: New paper at IMS RFSA 2026 on [spatial over-the-air post-distortion cancellation](https://doi.org/hcmrsz), using an embedded distortion-correcting antenna to linearize phased-array transmitters.
+
+- date: 2026-06-01
+  text: Two new letters in *IEEE Microwave and Wireless Technology Letters*, on a [two-tier low-complexity linearization architecture](https://doi.org/hbv4cg) for fully digital mMIMO transmitters and on [assumption-free active calibration](https://doi.org/hbv4ch) of mm-wave phased arrays.
+
+- date: 2026-06-01
+  text: Article in *IEEE Microwave Magazine* on [robust digital predistortion of load-modulated power amplifiers](https://doi.org/hbmcxm) under varying signal conditions.
+
+- date: 2026-05-01
+  text: New paper at IWS 2026 presenting a [testbed for 6G component characterization](https://doi.org/hcmrs2) under wideband modulated signals.
+
+- date: 2026-03-05
+  text: Two US patent applications published, on [component and system testing with frequency extenders](https://patents.google.com/patent/US20260063694A1) and on [linearizing frequency multipliers with constrained transmitter bandwidth](https://patents.google.com/patent/US20260066943A1).
+
+- date: 2025-06-01
+  text: Two papers at IMS 2025 on millimeter-wave phased arrays, a [multi-feed active antenna module](https://doi.org/hcmrs4) with enhanced EIRP and reconfigurable polarization, and a [dual-band near-field probing antenna](https://doi.org/hcmrs3).
+
+- date: 2025-06-01
+  text: Letter on a [millimeter-wave wideband active load-pull system](https://doi.org/hbjk38) using vector network analyzer frequency extenders.
+
+- date: 2025-05-01
+  text: In *IEEE Transactions on Microwave Theory and Techniques*, [frequency-stitching signal generation for 6G testing](https://doi.org/hbjk34) reaches 12 GHz of instantaneous bandwidth and a 96 Gbps data rate at D-band.
+
+- date: 2025-05-01
+  text: US patent application published on the [active calibration and linearization of antenna arrays](https://patents.google.com/patent/US20250141480A1).

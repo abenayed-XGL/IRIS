@@ -3,6 +3,7 @@ title: Team
 nav:
   order: 3
   tooltip: People in the lab
+description: "Meet the IRIS Lab team at HKUST, led by Prof. Ahmed Ben Ayed in the Department of Electronic and Computer Engineering."
 ---
 
 # {% include icon.html icon="fa-solid fa-users" %}Team
@@ -24,6 +25,27 @@ The Intelligent Radio and Integrated Systems (IRIS) Laboratory is led by [Prof. 
 
 ## Members
 
-{% include list.html data="members" component="portrait" filter="role != 'principal-investigator'" %}
+{% include list.html data="members" component="portrait" filter="role != 'principal-investigator' and role != 'alumni'" %}
+
+<div class="join-card">
+  <div>
+    <h3>Join the team</h3>
+    <p>We are recruiting PhD, MPhil and undergraduate researchers in RF circuits, antenna arrays and signal processing. Funding is available for postgraduate students.</p>
+  </div>
+  <a class="button" href="{{ "opportunities" | relative_url }}">See open positions</a>
+</div>
+
+{% comment %}
+  Alumni: shown once a member file in _members has "role: alumni" (add a line such as
+  "Now at: Company or university" to their page).
+{% endcomment %}
+{% assign alumni = site.members | where: "role", "alumni" %}
+{% if alumni.size > 0 %}
+
+## Alumni
+
+{% include list.html data="members" component="portrait" filter="role == 'alumni'" %}
+
+{% endif %}
 
 

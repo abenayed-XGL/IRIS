@@ -1,0 +1,6 @@
+# Papers shown under "Featured" at the top of the Publications page, in this order.
+# Use the paper's id from _data/citations.yaml (its DOI, e.g. doi:10.1109/...).
+
+- doi:10.1109/TMTT.2024.3487823
+- doi:10.1109/MMM.2024.3474388
+- doi:10.1109/LMWT.2026.3678018

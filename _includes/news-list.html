@@ -1,0 +1,14 @@
+{% comment %}
+  News items from _data/news.yaml, newest first.
+  limit: how many to show (default all), e.g. {% include news-list.html limit=3 %}
+{% endcomment %}
+{% assign items = site.data.news | sort: "date" | reverse %}
+{% assign n = include.limit | default: 1000 %}
+<ul class="news-list">
+  {% for item in items limit: n %}
+    <li class="news-item">
+      <time datetime="{{ item.date | date: "%Y-%m-%d" }}">{{ item.date | date: "%b %Y" }}</time>
+      <div class="news-text">{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>
+    </li>
+  {% endfor %}
+</ul>

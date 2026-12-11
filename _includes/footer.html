@@ -1,6 +1,6 @@
 {% comment %}
   Site footer: a bar of the same dark glass and size as the menu bar, with these buttons in the middle:
-  email, Google Scholar, ORCID, Lab members and the dark-mode switch.
+  email, Google Scholar, ORCID, Lab members, the Chinese summary page (中文) and the dark-mode switch.
   Styles in _styles/refresh.scss (section 9). Contact links come from "links" in _config.yaml.
 {% endcomment %}
 <footer class="site-footer">
@@ -23,6 +23,7 @@
           rel="noopener nofollow"
           aria-label="Lab members"
         ><i class="fa-solid fa-lock"></i><span>Lab members</span></a>
+        <a class="sf-link sf-lang" href="{{ "zh" | relative_url }}" lang="zh-Hans" aria-label="中文版">中文</a>
         <input
           type="checkbox"
           class="dark-toggle"
