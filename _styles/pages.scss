@@ -1,0 +1,26 @@
+---
+---
+
+/* Publications: links to each year's heading */
+.pub-years {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px 20px;
+  margin: 4px 0 20px;
+  font-size: 0.95rem;
+}
+.pub-years a {
+  padding: 0;
+  color: var(--gray);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.pub-years a:hover {
+  color: var(--primary);
+}
+
+/* two-column cards: never wider than the text column on phones */
+.home-cards[data-cols="2"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}

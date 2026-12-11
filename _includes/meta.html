@@ -102,3 +102,38 @@
 </script>
 
 <link rel="alternate" type="application/rss+xml" href="{{ feed }}">
+
+{% if page.url == "/" %}
+  {% comment %} tells search engines that this is a research lab at HKUST, and who leads it {% endcomment %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ResearchOrganization",
+      "name": {{ site.title | jsonify }},
+      "alternateName": {{ site.short-title | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }},
+      "logo": {{ "images/logo.png" | absolute_url | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "email": {{ site.links.email | jsonify }},
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Clear Water Bay, Kowloon",
+        "addressRegion": "Hong Kong",
+        "addressCountry": "HK"
+      },
+      "parentOrganization": {
+        "@type": "CollegeOrUniversity",
+        "name": "The Hong Kong University of Science and Technology"
+      },
+      "employee": {
+        "@type": "Person",
+        "name": "Ahmed Ben Ayed",
+        "jobTitle": "Assistant Professor",
+        "sameAs": [
+          "https://orcid.org/{{ site.links.orcid }}",
+          "https://scholar.google.com/citations?user={{ site.links.google-scholar }}"
+        ]
+      }
+    }
+  </script>
+{% endif %}

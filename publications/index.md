@@ -11,6 +11,13 @@ Research by members of the Intelligent Radio and Integrated Systems (IRIS) Labor
 
 ## All
 
+{% comment %} links to each year's heading in the list below {% endcomment %}
+{% capture years %}{% for c in site.data.citations %}{{ c.date | date: "%Y" }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+{% assign years = years | split: "," | uniq | sort | reverse %}
+<nav class="pub-years" aria-label="Jump to year">
+  {% for y in years %}<a href="#{{ y }}">{{ y }}</a>{% endfor %}
+</nav>
+
 {% include search-box.html %}
 
 {% include search-info.html %}
