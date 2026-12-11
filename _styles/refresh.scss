@@ -216,3 +216,256 @@ header:not([data-big]) .title-text {
     padding-left: 16px;
   }
 }
+
+/* 9. Header and footer (Dec 2026): a slim translucent bar with light type, and an organised footer.
+   Inspired by Apple, Google and IBM sites: thin text, no boxes, one quiet accent. */
+
+/* the bar: 52px, translucent dark, blurred, a hairline at the bottom; no wave image */
+header.background:not([data-big]) {
+  min-height: 52px;
+  padding: 0 28px;
+  gap: 0 24px;
+  background: rgb(22 22 24 / 94%);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 8%);
+}
+header.background:not([data-big]):before {
+  display: none;
+}
+
+header:not([data-big]) .logo {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+}
+header:not([data-big]) .home {
+  gap: 12px;
+}
+header:not([data-big]) .title {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: rgb(255 255 255 / 92%);
+}
+header:not([data-big]) .subtitle {
+  font-size: 15px;
+  font-weight: 200;
+  opacity: 0.6;
+}
+
+/* links: light, sentence case, small; the current page is white with a thin blue line at the bar's edge */
+header:not([data-big]) nav {
+  align-self: stretch;
+  align-items: stretch;
+  gap: 0 26px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+header:not([data-big]) nav > a {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  color: rgb(255 255 255 / 70%);
+  text-shadow: none;
+  box-shadow: none;
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+header:not([data-big]) nav > a:hover {
+  color: #fff;
+}
+header:not([data-big]) nav > a[aria-current="page"] {
+  color: #fff;
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+header:not([data-big]) nav > a:last-child {
+  padding-left: 26px;
+  border-left: 1px solid rgb(255 255 255 / 16%);
+  margin: 16px 0;
+}
+header:not([data-big]) nav > a:last-child .fa-lock {
+  font-size: 11px;
+  margin-right: 6px;
+  opacity: 0.8;
+}
+header:not([data-big]) nav > a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* full lab name only when there is room for it beside the menu */
+@media (max-width: 1200px) {
+  header:not([data-big]) .title-full {
+    display: none;
+  }
+  header:not([data-big]) .title-short {
+    display: inline;
+  }
+}
+
+/* narrower screens: the menu folds into a button */
+@media (max-width: 960px) {
+  header.background:not([data-big]) {
+    padding: 0 16px;
+    justify-content: flex-end;
+  }
+  header:not([data-big]) .home {
+    flex: 1 1 auto;
+    min-height: 52px;
+  }
+  header:not([data-big]) .nav-toggle {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    cursor: pointer;
+  }
+  header:not([data-big]) .nav-toggle:after {
+    font-size: 17px;
+    color: rgb(255 255 255 / 85%);
+  }
+  header:not([data-big]) .nav-toggle:not(:checked) + nav {
+    display: none;
+  }
+  header:not([data-big]) nav {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: auto;
+    width: 100%;
+    gap: 0;
+    margin: 0;
+    padding: 6px 0 14px;
+    border-top: 1px solid rgb(255 255 255 / 10%);
+    font-size: 17px;
+    text-align: left;
+  }
+  header:not([data-big]) nav > a {
+    padding: 13px 4px;
+    border-bottom: 1px solid rgb(255 255 255 / 7%);
+  }
+  header:not([data-big]) nav > a[aria-current="page"] {
+    padding-left: 4px;
+    box-shadow: none;
+    color: #fff;
+    font-weight: 500;
+  }
+  header:not([data-big]) nav > a:last-child {
+    margin: 0;
+    padding-left: 4px;
+    border-left: 0;
+    border-bottom: 0;
+  }
+  header.background:not([data-big]):has(.nav-toggle:checked) {
+    background: rgb(22 22 24 / 97%);
+  }
+}
+
+/* home page: the bar floats over the chamber photo, which starts at the top of the screen */
+header.background:not([data-big]):has(+ .cine) {
+  background: rgb(22 22 24 / 45%);
+  box-shadow: none;
+}
+header + .cine {
+  margin-top: -52px;
+  height: max(572px, calc(100svh - 198px));
+}
+header + .cine .copy {
+  top: calc(52px + clamp(48px, 10vh, 110px));
+}
+
+/* footer: light, organised in columns, small type; dark in dark mode */
+footer.site-footer {
+  display: block;
+  padding: 0;
+  box-shadow: none;
+  background: #f5f5f7;
+  color: #6e6e73;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+[data-dark="true"] footer.site-footer {
+  background: #161617;
+  color: #a1a1a6;
+}
+.site-footer .sf-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 44px 28px 22px;
+}
+.site-footer .sf-top {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #d2d2d7;
+}
+[data-dark="true"] .site-footer .sf-top {
+  border-color: #424245;
+}
+.site-footer .sf-brand {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.site-footer .sf-brand img {
+  width: 30px;
+  height: 36px;
+  object-fit: contain;
+  flex: none;
+}
+.site-footer .sf-name {
+  display: block;
+  margin-bottom: 6px;
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 500;
+}
+[data-dark="true"] .site-footer .sf-name,
+[data-dark="true"] .site-footer .sf-h {
+  color: #f5f5f7;
+}
+.site-footer .sf-h {
+  margin: 0 0 10px;
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 600;
+}
+.site-footer .sf-col a {
+  display: block;
+  padding: 3px 0;
+  color: #424245 !important;
+  text-decoration: none;
+}
+[data-dark="true"] .site-footer .sf-col a {
+  color: #c7c7cc !important;
+}
+.site-footer .sf-col a:hover {
+  color: var(--primary) !important;
+}
+.site-footer .sf-legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 18px;
+  font-size: 12px;
+}
+.site-footer .sf-legal span + span {
+  margin-left: auto;
+}
+@media (max-width: 760px) {
+  .site-footer .sf-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 20px;
+  }
+  .site-footer .sf-brand {
+    grid-column: 1 / -1;
+  }
+  .site-footer .sf-legal span + span {
+    margin-left: 0;
+  }
+}

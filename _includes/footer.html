@@ -1,49 +1,52 @@
-{% assign image = page.footer | default: site.footer %}
-{% assign dark = page.footer-dark | is_nil: site.footer-dark | is_nil: true %}
+{% comment %}
+  Site footer: lab details, page links, contact links and the dark-mode switch.
+  Styles in _styles/refresh.scss (section 9). Contact links come from "links" in _config.yaml.
+{% endcomment %}
+<footer class="site-footer">
+  <div class="sf-wrap">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <img src="{{ "images/logo.png" | relative_url }}" alt="">
+        <div>
+          <span class="sf-name">{{ site.title }}</span>
+          Department of Electronic and Computer Engineering<br>
+          The Hong Kong University of Science and Technology
+        </div>
+      </div>
 
-<footer
-  class="background"
-  style="--image: url('{{ image | relative_url | uri_escape }}')"
-  {% if dark == true or dark == false %}
-    data-dark="{{ dark }}"
-  {% endif %}
-  data-size="wide"
->
-  <!--
-    <div>
-      Extra details like contact info or address
+      <div class="sf-col">
+        <p class="sf-h">Explore</p>
+        <a href="{{ "research" | relative_url }}">Research</a>
+        <a href="{{ "publications" | relative_url }}">Publications</a>
+        <a href="{{ "patents" | relative_url }}">Patents</a>
+        <a href="{{ "team" | relative_url }}">Team</a>
+      </div>
+
+      <div class="sf-col">
+        <p class="sf-h">Join</p>
+        <a href="{{ "opportunities" | relative_url }}">Opportunities</a>
+        <a href="{{ "contact" | relative_url }}">Contact</a>
+        <a href="https://members.iris-lab.org" target="_blank" rel="noopener nofollow">Lab members</a>
+      </div>
+
+      <div class="sf-col">
+        <p class="sf-h">Connect</p>
+        {% if site.links.email %}<a href="mailto:{{ site.links.email }}">Email</a>{% endif %}
+        {% if site.links.google-scholar %}<a href="https://scholar.google.com/citations?user={{ site.links.google-scholar }}">Google Scholar</a>{% endif %}
+        {% if site.links.orcid %}<a href="https://orcid.org/{{ site.links.orcid }}">ORCID</a>{% endif %}
+      </div>
     </div>
-  -->
 
-  <div>
-    {% for link in site.links %}
-      {% assign key = link[0] %}
-      {% assign value = link[1] %}
-      {% include button.html type=key text="" link=value style="bare" %}
-    {% endfor %}
+    <div class="sf-legal">
+      <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}, HKUST</span>
+      <span>Room 2422, HKUST, Clear Water Bay, Kowloon, Hong Kong</span>
+      <input
+        type="checkbox"
+        class="dark-toggle"
+        data-tooltip="Dark mode"
+        aria-label="toggle dark mode"
+        oninput="onDarkToggleChange(event)"
+      >
+    </div>
   </div>
-
-  <div>
-    <a
-      href="https://members.iris-lab.org"
-      target="_blank"
-      rel="noopener nofollow"
-      data-tooltip="Inventory and equipment booking (sign-in required)"
-    ><i class="fa-solid fa-lock"></i>&nbsp;Lab members</a>
-  </div>
-
-  <div>
-    &copy; {{ site.time | date: "%Y" }}
-    {{ site.title }}
-    &nbsp;
-    </a>
-  </div>
-
-  <input
-    type="checkbox"
-    class="dark-toggle"
-    data-tooltip="Dark mode"
-    aria-label="toggle dark mode"
-    oninput="onDarkToggleChange(event)"
-  >
 </footer>
