@@ -428,33 +428,57 @@ footer.site-footer::after {
     linear-gradient(rgb(20 21 24 / 54%), rgb(20 21 24 / 54%)),
     var(--waves);
 }
-/* the same side margins as the menu bar, so the footer is exactly as wide */
+/* a slim bar the same height and width as the menu bar: the lab name on the left, as in the bar, and the
+   buttons on the right */
 .site-footer .sf-wrap {
   position: relative;
-  padding: 40px 28px 38px;
-}
-@media (max-width: 960px) {
-  .site-footer .sf-wrap {
-    padding: 34px 16px 32px;
-  }
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
 }
 .site-footer .sf-top {
+  flex: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 22px 40px;
+  gap: 24px;
+  min-width: 0;
 }
 .site-footer .sf-brand {
-  display: block;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  letter-spacing: 0.01em;
 }
 .site-footer .sf-name {
-  display: block;
-  margin-bottom: 2px;
   color: rgb(255 255 255 / 92%);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+.site-footer .sf-uni {
+  color: rgb(255 255 255 / 60%);
+  font-weight: 200;
+}
+.site-footer .sf-short {
+  display: none;
+}
+@media (max-width: 1200px) {
+  .site-footer .sf-full {
+    display: none;
+  }
+  .site-footer .sf-short {
+    display: inline;
+  }
+}
+@media (max-width: 960px) {
+  .site-footer .sf-wrap {
+    padding: 0 16px;
+  }
 }
 .site-footer .sf-links {
   display: flex;
@@ -466,8 +490,8 @@ footer.site-footer::after {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 36px;
-  min-width: 36px;
+  height: 32px;
+  min-width: 32px;
   border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 999px;
   background: rgb(20 21 24 / 35%);
@@ -490,7 +514,7 @@ footer.site-footer::after {
   clip-path: inset(50%);
 }
 .site-footer .sf-members {
-  padding: 0 15px;
+  padding: 0 13px;
   margin-left: 4px;
 }
 .site-footer .sf-members i {
@@ -502,9 +526,9 @@ footer.site-footer::after {
   background: rgb(255 255 255 / 10%);
 }
 .site-footer .dark-toggle {
-  width: 46px;
-  height: 26px;
-  margin-left: 10px;
+  width: 44px;
+  height: 24px;
+  margin-left: 8px;
   border: 1px solid rgb(255 255 255 / 16%);
   background: rgb(20 21 24 / 35%);
 }
@@ -516,58 +540,36 @@ footer.site-footer::after {
 .site-footer .dark-toggle:checked:after {
   left: calc(100% - 13px);
 }
-/* phones: compact, with the wave shown large and calm (a slice of its crest) and dimmed behind the text */
+/* phones: the same slim bar, with the wave shown large and calm and dimmed; Lab members is the lock only */
 @media (max-width: 760px) {
   footer.site-footer::after {
     background-image:
-      linear-gradient(rgb(20 21 24 / 66%), rgb(20 21 24 / 66%)),
+      linear-gradient(rgb(20 21 24 / 60%), rgb(20 21 24 / 60%)),
       var(--waves);
     background-size: auto, 1100px auto;
-    background-position: 0 0, 50% 52%;
+    background-position: 0 0, 50% 50%;
   }
   [data-dark="true"] footer.site-footer::after {
     background-image:
-      linear-gradient(#181818, rgb(24 24 24 / 0%) 40%),
-      linear-gradient(rgb(20 21 24 / 66%), rgb(20 21 24 / 66%)),
+      linear-gradient(rgb(20 21 24 / 60%), rgb(20 21 24 / 60%)),
       var(--waves);
-    background-size: auto, auto, 1100px auto;
-    background-position: 0 0, 0 0, 50% 52%;
-  }
-  .site-footer .sf-wrap {
-    padding: 24px 16px 22px;
-  }
-  .site-footer .sf-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-  .site-footer .sf-brand {
-    font-size: 11.5px;
-    line-height: 1.5;
-  }
-  .site-footer .sf-name {
-    font-size: 13px;
-    line-height: 1.35;
-    margin-bottom: 3px;
   }
   .site-footer .sf-links {
     gap: 6px;
   }
-  .site-footer .sf-link {
-    height: 32px;
-    min-width: 32px;
-    font-size: 12px;
-  }
-  .site-footer .sf-link i {
-    font-size: 13px;
-  }
   .site-footer .sf-members {
-    padding: 0 12px;
+    padding: 0;
+    margin-left: 0;
+  }
+  .site-footer .sf-members span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .site-footer .dark-toggle {
-    height: 24px;
-    width: 42px;
-    margin-left: 6px;
+    margin-left: 4px;
   }
 }
 
