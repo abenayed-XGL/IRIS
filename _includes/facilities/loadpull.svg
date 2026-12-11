@@ -1,0 +1,92 @@
+<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smith chart with measured load points and output-power contours from an active load-pull sweep">
+<defs><clipPath id="uc"><circle cx="240" cy="150" r="128"/></clipPath></defs><g clip-path="url(#uc)">
+<circle class="g" cx="261.33" cy="150" r="106.67"/>
+<circle class="g" cx="282.67" cy="150" r="85.33"/>
+<circle class="g" cx="304.00" cy="150" r="64.00"/>
+<circle class="g" cx="325.33" cy="150" r="42.67"/>
+<circle class="g" cx="346.67" cy="150" r="21.33"/>
+<circle class="g" cx="368.00" cy="-490.00" r="640.00"/>
+<circle class="g" cx="368.00" cy="790.00" r="640.00"/>
+<circle class="g" cx="368.00" cy="-106.00" r="256.00"/>
+<circle class="g" cx="368.00" cy="406.00" r="256.00"/>
+<circle class="g" cx="368.00" cy="22.00" r="128.00"/>
+<circle class="g" cx="368.00" cy="278.00" r="128.00"/>
+<circle class="g" cx="368.00" cy="86.00" r="64.00"/>
+<circle class="g" cx="368.00" cy="214.00" r="64.00"/>
+<circle class="g" cx="368.00" cy="124.40" r="25.60"/>
+<circle class="g" cx="368.00" cy="175.60" r="25.60"/>
+<line class="g" x1="112" y1="150" x2="368" y2="150"/></g>
+<circle class="g strong" cx="240" cy="150" r="128"/>
+<circle class="pt" cx="214.4" cy="129.5" r="1.7"/>
+<circle class="pt" cx="210.7" cy="120.5" r="1.7"/>
+<circle class="pt" cx="201.6" cy="116.7" r="1.7"/>
+<circle class="pt" cx="192.5" cy="120.5" r="1.7"/>
+<circle class="pt" cx="188.8" cy="129.5" r="1.7"/>
+<circle class="pt" cx="192.5" cy="138.6" r="1.7"/>
+<circle class="pt" cx="201.6" cy="142.3" r="1.7"/>
+<circle class="pt" cx="210.7" cy="138.6" r="1.7"/>
+<circle class="pt" cx="227.2" cy="129.5" r="1.7"/>
+<circle class="pt" cx="224.7" cy="118.4" r="1.7"/>
+<circle class="pt" cx="217.6" cy="109.5" r="1.7"/>
+<circle class="pt" cx="207.3" cy="104.6" r="1.7"/>
+<circle class="pt" cx="195.9" cy="104.6" r="1.7"/>
+<circle class="pt" cx="185.6" cy="109.5" r="1.7"/>
+<circle class="pt" cx="178.5" cy="118.4" r="1.7"/>
+<circle class="pt" cx="176.0" cy="129.5" r="1.7"/>
+<circle class="pt" cx="178.5" cy="140.6" r="1.7"/>
+<circle class="pt" cx="185.6" cy="149.5" r="1.7"/>
+<circle class="pt" cx="195.9" cy="154.5" r="1.7"/>
+<circle class="pt" cx="207.3" cy="154.5" r="1.7"/>
+<circle class="pt" cx="217.6" cy="149.5" r="1.7"/>
+<circle class="pt" cx="224.7" cy="140.6" r="1.7"/>
+<circle class="pt" cx="240.0" cy="129.5" r="1.7"/>
+<circle class="pt" cx="238.1" cy="117.7" r="1.7"/>
+<circle class="pt" cx="232.7" cy="106.9" r="1.7"/>
+<circle class="pt" cx="224.2" cy="98.5" r="1.7"/>
+<circle class="pt" cx="213.5" cy="93.0" r="1.7"/>
+<circle class="pt" cx="201.6" cy="91.1" r="1.7"/>
+<circle class="pt" cx="189.7" cy="93.0" r="1.7"/>
+<circle class="pt" cx="179.0" cy="98.5" r="1.7"/>
+<circle class="pt" cx="170.5" cy="106.9" r="1.7"/>
+<circle class="pt" cx="165.1" cy="117.7" r="1.7"/>
+<circle class="pt" cx="163.2" cy="129.5" r="1.7"/>
+<circle class="pt" cx="165.1" cy="141.4" r="1.7"/>
+<circle class="pt" cx="170.5" cy="152.1" r="1.7"/>
+<circle class="pt" cx="179.0" cy="160.6" r="1.7"/>
+<circle class="pt" cx="189.7" cy="166.0" r="1.7"/>
+<circle class="pt" cx="201.6" cy="167.9" r="1.7"/>
+<circle class="pt" cx="213.5" cy="166.0" r="1.7"/>
+<circle class="pt" cx="224.2" cy="160.6" r="1.7"/>
+<circle class="pt" cx="232.7" cy="152.1" r="1.7"/>
+<circle class="pt" cx="238.1" cy="141.4" r="1.7"/>
+<circle class="pt" cx="252.8" cy="129.5" r="1.7"/>
+<circle class="pt" cx="251.3" cy="117.3" r="1.7"/>
+<circle class="pt" cx="246.9" cy="105.7" r="1.7"/>
+<circle class="pt" cx="239.9" cy="95.6" r="1.7"/>
+<circle class="pt" cx="230.7" cy="87.4" r="1.7"/>
+<circle class="pt" cx="219.8" cy="81.6" r="1.7"/>
+<circle class="pt" cx="207.8" cy="78.7" r="1.7"/>
+<circle class="pt" cx="195.4" cy="78.7" r="1.7"/>
+<circle class="pt" cx="183.4" cy="81.6" r="1.7"/>
+<circle class="pt" cx="172.5" cy="87.4" r="1.7"/>
+<circle class="pt" cx="163.3" cy="95.6" r="1.7"/>
+<circle class="pt" cx="156.3" cy="105.7" r="1.7"/>
+<circle class="pt" cx="151.9" cy="117.3" r="1.7"/>
+<circle class="pt" cx="150.4" cy="129.5" r="1.7"/>
+<circle class="pt" cx="151.9" cy="141.8" r="1.7"/>
+<circle class="pt" cx="156.3" cy="153.3" r="1.7"/>
+<circle class="pt" cx="163.3" cy="163.5" r="1.7"/>
+<circle class="pt" cx="172.5" cy="171.7" r="1.7"/>
+<circle class="pt" cx="183.4" cy="177.4" r="1.7"/>
+<circle class="pt" cx="195.4" cy="180.3" r="1.7"/>
+<circle class="pt" cx="207.8" cy="180.3" r="1.7"/>
+<circle class="pt" cx="219.8" cy="177.4" r="1.7"/>
+<circle class="pt" cx="230.7" cy="171.7" r="1.7"/>
+<circle class="pt" cx="239.9" cy="163.5" r="1.7"/>
+<circle class="pt" cx="246.9" cy="153.3" r="1.7"/>
+<circle class="pt" cx="251.3" cy="141.8" r="1.7"/>
+<ellipse class="ct" cx="206.7" cy="127.0" rx="14" ry="9" transform="rotate(-24 206.7 127.0)" style="opacity:1"/>
+<ellipse class="ct" cx="206.7" cy="127.0" rx="28" ry="18" transform="rotate(-24 206.7 127.0)" style="opacity:0.8"/>
+<ellipse class="ct" cx="206.7" cy="127.0" rx="44" ry="29" transform="rotate(-24 206.7 127.0)" style="opacity:0.6"/>
+<ellipse class="ct" cx="206.7" cy="127.0" rx="61" ry="40" transform="rotate(-24 206.7 127.0)" style="opacity:0.42"/>
+<circle class="opt" cx="206.7" cy="127.0" r="3.6"/></svg>

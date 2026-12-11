@@ -6,87 +6,183 @@
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 }
 
-/* Research: the lab photo and the table of main instruments */
-.lab-photo {
-  margin: 28px 0 0;
+/* ---------- Facilities page: a full-width photo, then each capability with a line drawing and its
+   key figures, on dark sections (see facilities/index.md and _includes/facilities/*.svg) ---------- */
+.fac-hero {
+  position: relative;
+  height: clamp(380px, 46vw, 640px);
+  overflow: hidden;
+  isolation: isolate;
 }
-.lab-photo img {
+.fac-hero picture,
+.fac-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+.fac-hero img {
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+/* darker towards the bottom, into the section below */
+.fac-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgb(28 28 28 / 0%) 45%, rgb(28 28 28 / 55%) 75%, var(--background-alt));
+}
+.fac-hero-copy {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 max(40px, calc((100% - 1000px) / 2)) 28px;
+}
+.fac-hero-copy h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  text-align: left;
+  text-transform: none;
+}
+
+.fac-caps {
+  text-align: left;
+}
+.fac-cap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  padding: 56px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+.fac-cap:first-child {
+  padding-top: 24px;
+}
+.fac-cap:nth-child(even) .fac-figure {
+  order: 2;
+}
+.fac-figure {
+  padding: 24px 20px;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 12px;
+  background: linear-gradient(rgb(255 255 255 / 3%), rgb(255 255 255 / 0%)), #131416;
+}
+.fac-figure svg {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  overflow: visible;
 }
-.lab-photo figcaption {
-  margin-top: 12px;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  text-align: left;
-  color: var(--gray);
-}
-table.lab-specs {
-  width: 100%;
-  margin: 36px 0 12px;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-}
-table.lab-specs th,
-table.lab-specs td {
-  padding: 12px 20px 12px 0;
+/* the drawings: a quiet grid, two blues for signals */
+.fac-figure .g { fill: none; stroke: rgb(255 255 255 / 14%); stroke-width: 1; }
+.fac-figure .g.strong { stroke: rgb(255 255 255 / 30%); }
+.fac-figure .a1 { color: #0795d9; }
+.fac-figure .a2 { color: #7dd3fc; }
+.fac-figure .fill { fill: currentColor; fill-opacity: 0.2; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.fac-figure .fill.soft { fill-opacity: 0.12; }
+.fac-figure .line { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.fac-figure .el { fill: rgb(255 255 255 / 10%); stroke: rgb(255 255 255 / 55%); stroke-width: 1; }
+.fac-figure .wave { fill: none; stroke: #7dd3fc; stroke-width: 1.4; stroke-linecap: round; opacity: 0.8; }
+.fac-figure .wave.faint { stroke: #0795d9; opacity: 0.45; }
+.fac-figure .win { fill: rgb(7 149 217 / 6%); stroke: rgb(125 211 252 / 45%); stroke-width: 1; stroke-dasharray: 3 3; }
+.fac-figure .brk { fill: none; stroke: rgb(255 255 255 / 45%); stroke-width: 1; }
+.fac-figure .pt { fill: #7dd3fc; fill-opacity: 0.65; }
+.fac-figure .ct { fill: none; stroke: #0795d9; stroke-width: 1.4; }
+.fac-figure .opt { fill: #fff; }
+.fac-figure .t { fill: rgb(255 255 255 / 55%); font-size: 12px; letter-spacing: 0.04em; font-family: inherit; }
+
+.fac-text h2 {
+  margin: 0 0 22px;
+  padding: 0;
   border: none;
-  border-bottom: 1px solid var(--light-gray);
-  vertical-align: top;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: left;
 }
-table.lab-specs th {
-  padding-top: 0;
-  border-bottom-color: var(--gray);
-  font-size: 0.85rem;
-  font-weight: var(--semi-bold);
-  color: var(--gray);
+.fac-text h2::after {
+  display: none;
 }
-table.lab-specs td:first-child {
-  font-weight: var(--semi-bold);
+.fac-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 44px;
+  margin: 0 0 22px;
 }
-table.lab-specs td:nth-child(2) {
-  white-space: nowrap;
+.fac-stats div {
+  display: flex;
+  flex-direction: column-reverse;
 }
-table.lab-specs td:last-child {
-  padding-right: 0;
-  color: var(--dark-gray);
+.fac-stats dd {
+  margin: 0;
+  font-size: clamp(3rem, 6vw, 4.4rem);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
 }
-/* phones: the photo runs the full width of the screen, and each instrument becomes a short block
-   (name and model, then specifications) */
-@media (max-width: 700px) {
-  .lab-photo img {
-    width: 100vw;
-    max-width: none;
-    margin-left: calc(50% - 50vw);
-    border-radius: 0;
+.fac-stats dd span {
+  margin-left: 6px;
+  font-size: 0.36em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgb(255 255 255 / 70%);
+}
+.fac-stats dt {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  color: rgb(255 255 255 / 55%);
+}
+.fac-text p {
+  margin: 0;
+  max-width: 36em;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 72%);
+}
+.fac-visit {
+  padding: 48px 0 16px;
+  text-align: center;
+}
+.fac-visit-link {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  color: #fff !important;
+  text-decoration: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+.fac-visit-link:hover {
+  border-color: #0795d9;
+  background: rgb(7 149 217 / 14%);
+}
+
+@media (max-width: 800px) {
+  .fac-cap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 40px 0;
   }
-  table.lab-specs thead {
-    display: none;
+  .fac-cap:nth-child(even) .fac-figure {
+    order: 0;
   }
-  table.lab-specs,
-  table.lab-specs tbody,
-  table.lab-specs tr,
-  table.lab-specs td {
-    display: block;
+  .fac-figure {
+    padding: 14px;
   }
-  table.lab-specs tr {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--light-gray);
-  }
-  table.lab-specs td {
-    padding: 0;
-    border: none;
-  }
-  table.lab-specs td:nth-child(2) {
-    white-space: normal;
-    color: var(--gray);
-  }
-  table.lab-specs td:last-child {
-    margin-top: 2px;
+  /* labels inside the drawings: larger, so they stay readable when the drawing is small */
+  .fac-figure .t {
+    font-size: 19px;
   }
 }
