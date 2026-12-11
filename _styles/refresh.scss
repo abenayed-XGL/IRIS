@@ -424,9 +424,9 @@ footer.site-footer::after {
   z-index: -1;
   pointer-events: none;
   background: var(--waves) 50% 40% / max(100%, 1500px) auto no-repeat;
-  filter: blur(3px);
+  filter: blur(2.5px);
   mix-blend-mode: screen;
-  opacity: 0.42;
+  opacity: 0.62;
 }
 /* a slim bar the same height and width as the menu bar, with the buttons in the middle */
 .site-footer .sf-wrap {
@@ -509,7 +509,7 @@ footer.site-footer::after {
 }
 @media (max-width: 760px) {
   footer.site-footer::after {
-    opacity: 0.3;
+    opacity: 0.44;
   }
   .site-footer .sf-links {
     gap: 6px;
