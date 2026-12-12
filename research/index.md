@@ -36,6 +36,6 @@ Research at the Intelligent Radio and Integrated Systems (IRIS) Laboratory focus
 
 ## Research Training
 
-At IRIS, students and researchers work on industry-relevant problems and take them from design and simulation to measurement, developing the theoretical and practical skills needed in academia or industry.
+Projects at IRIS start from problems that matter in practice and end with measured results. Students and researchers design circuits, antennas and algorithms, simulate them, and test them in the lab, developing the theoretical and practical skills needed in academia or industry.
 
 Prospective students and collaborators are encouraged to explore our [published research work](/publications) or [contact us](/contact) directly.

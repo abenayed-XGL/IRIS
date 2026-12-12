@@ -5,7 +5,7 @@ nav:
 ---
 # {% include icon.html icon="fa-solid fa-briefcase" %} Opportunities
 
-The Intelligent Radio and Integrated Systems (IRIS) Laboratory is actively recruiting motivated students and researchers to join the group. Projects combine theoretical analysis, hardware development and experimental validation, and students work directly with the PI.
+The Intelligent Radio and Integrated Systems (IRIS) Laboratory is actively recruiting motivated students and researchers to join the group. Projects combine theoretical analysis, hardware development and experimental validation, so students gain hands-on experience in design, signal processing and measurement. Students work closely with the PI and are encouraged to publish their results in IEEE journals and conferences.
 
 ## Open Postgraduate Positions
 
