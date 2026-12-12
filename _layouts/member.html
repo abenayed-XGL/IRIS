@@ -2,8 +2,10 @@
 layout: default
 ---
 
-{% comment %} a way back to the Team page from every profile {% endcomment %}
-<p class="back-link"><a href="{{ "team/" | relative_url }}">Back to Team</a></p>
+{% comment %} a way back to the Team page from every profile, as the same bare button as the profile links {% endcomment %}
+<div class="back-link">
+  {% include button.html link="team/" icon="fa-solid fa-arrow-left" text="Back to Team" tooltip="Back to Team" style="bare" %}
+</div>
 
 {% capture floatcontent %}
 

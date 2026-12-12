@@ -47,25 +47,14 @@
   }
 }
 
-/* Profile pages: a link back to the Team page (_layouts/member.html), in the style of the card links */
-p.back-link {
-  margin: 0 0 28px;
-  text-align: left;
+/* Profile pages: a link back to the Team page (_layouts/member.html), the same bare button as the
+   profile's own links (Home Page, Google Scholar, ORCID), aligned to the left above the photo */
+.back-link {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 0 20px;
 }
-.back-link a {
-  font-weight: var(--semi-bold);
-  text-decoration: none;
-}
-.back-link a::before {
-  content: "\2190\00a0";
-  display: inline-block;
-  transition: transform var(--transition);
-}
-.back-link a:hover::before {
-  transform: translateX(-4px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .back-link a::before {
-    transition: none;
-  }
+.back-link .button {
+  /* the button's own padding would push it in from the text edge; line the arrow up with the text */
+  margin-left: -5px;
 }
