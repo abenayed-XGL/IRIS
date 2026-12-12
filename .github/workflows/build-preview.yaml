@@ -18,7 +18,9 @@ permissions:
 
 jobs:
   build-preview:
-    runs-on: ubuntu-latest
+    # pinned: on ubuntu-26.04 the newer C compiler fails to build posix-spawn (needed by
+    # jekyll-last-modified-at), which stops every site build
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Debug dump
