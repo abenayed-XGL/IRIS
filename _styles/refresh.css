@@ -210,5 +210,307 @@ header:not([data-big]) .title-text {
     padding-left: 16px;
   }
 }
+/* 9. Header and footer (Dec 2026): a slim bar of dark glossy glass with light type at the top, and a bar
+   of the same glass and size at the bottom with the contact buttons. */
+/* the bar: 52px, glossy dark glass: translucent, blurred, a faint sheen at the top and a hairline below */
+header.background:not([data-big]) {
+  min-height: 52px;
+  padding: 0 28px;
+  gap: 0 24px;
+  background: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 70%), rgba(20, 21, 24, 0.92);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09), 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+header.background:not([data-big]):before {
+  display: none;
+}
+
+header:not([data-big]) .logo {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+}
+
+header:not([data-big]) .home {
+  gap: 12px;
+}
+
+header:not([data-big]) .title {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+header:not([data-big]) .subtitle {
+  font-size: 15px;
+  font-weight: 200;
+  opacity: 0.6;
+}
+
+/* links: light, sentence case, small; the current page is white with a thin blue line at the bar's edge */
+header:not([data-big]) nav {
+  align-self: stretch;
+  align-items: stretch;
+  gap: 0 26px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+header:not([data-big]) nav > a {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: none;
+  box-shadow: none;
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+
+header:not([data-big]) nav > a:hover {
+  color: #fff;
+}
+
+header:not([data-big]) nav > a[aria-current=page] {
+  color: #fff;
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+
+header:not([data-big]) nav > a:last-child {
+  padding-left: 26px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  margin: 16px 0;
+}
+
+header:not([data-big]) nav > a:last-child .fa-lock {
+  font-size: 11px;
+  margin-right: 6px;
+  opacity: 0.8;
+}
+
+header:not([data-big]) nav > a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* full lab name only when there is room for it beside the menu */
+@media (max-width: 1200px) {
+  header:not([data-big]) .title-full {
+    display: none;
+  }
+  header:not([data-big]) .title-short {
+    display: inline;
+  }
+}
+/* narrower screens: the menu folds into a button */
+@media (max-width: 960px) {
+  header.background:not([data-big]) {
+    padding: 0 16px;
+    justify-content: flex-end;
+  }
+  header:not([data-big]) .home {
+    flex: 1 1 auto;
+    min-height: 52px;
+  }
+  header:not([data-big]) .nav-toggle {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    cursor: pointer;
+  }
+  header:not([data-big]) .nav-toggle:after {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  header:not([data-big]) .nav-toggle:not(:checked) + nav {
+    display: none;
+  }
+  header:not([data-big]) nav {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: auto;
+    width: 100%;
+    gap: 0;
+    margin: 0;
+    padding: 6px 0 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 17px;
+    text-align: left;
+  }
+  header:not([data-big]) nav > a {
+    padding: 13px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  header:not([data-big]) nav > a[aria-current=page] {
+    padding-left: 4px;
+    box-shadow: none;
+    color: #fff;
+    font-weight: 500;
+  }
+  header:not([data-big]) nav > a:last-child {
+    margin: 0;
+    padding-left: 4px;
+    border-left: 0;
+    border-bottom: 0;
+  }
+}
+/* home page: the glass bar floats over the chamber photo, which starts at the top of the screen;
+   it is clearer while over the photo (class set by _scripts/hero-chamber.js) */
+header.background:not([data-big]).over-photo {
+  background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 70%), rgba(20, 21, 24, 0.22);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (max-width: 960px) {
+  header.background:not([data-big]):has(.nav-toggle:checked) {
+    background: rgba(20, 21, 24, 0.96);
+  }
+}
+header + .cine {
+  margin-top: -52px;
+  /* the same height rule as in hero-chamber.scss, plus the 52px that sit under the bar */
+  height: calc(52px + clamp(max(520px, 38vw), 100svh - 250px, max(520px, 46vw)));
+}
+
+@media (max-width: 600px) {
+  header + .cine {
+    height: max(572px, 100svh - 198px);
+  }
+}
+header + .cine .copy {
+  top: calc(52px + clamp(48px, 10vh, 110px));
+}
+
+/* ---------- footer: the same dark glass as the menu bar (same tint, sheen and size), with the buttons
+   in the middle, so the top and bottom of every page match ---------- */
+footer.site-footer {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: none;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+footer.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 70%), rgba(20, 21, 24, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* the same height and width as the menu bar, with the buttons in the middle */
+.site-footer .sf-wrap {
+  position: relative;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+}
+
+.site-footer .sf-top {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .site-footer .sf-wrap {
+    padding: 0 16px;
+  }
+}
+.site-footer .sf-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-footer .sf-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  min-width: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(16, 17, 20, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.site-footer .sf-link i {
+  font-size: 14px;
+}
+
+.site-footer .sf-link:not(.sf-members) span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.site-footer .sf-members {
+  padding: 0 13px;
+  margin-left: 4px;
+}
+
+.site-footer .sf-members i {
+  font-size: 11px;
+}
+
+.site-footer .sf-link:hover {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(16, 17, 20, 0.65);
+}
+
+.site-footer .dark-toggle {
+  width: 44px;
+  height: 24px;
+  margin-left: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 17, 20, 0.45);
+}
+
+.site-footer .dark-toggle:after {
+  left: 13px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.site-footer .dark-toggle:checked:after {
+  left: calc(100% - 13px);
+}
+
+@media (max-width: 760px) {
+  .site-footer .sf-links {
+    gap: 6px;
+  }
+  .site-footer .dark-toggle {
+    margin-left: 4px;
+  }
+}
 
 /*# sourceMappingURL=refresh.css.map */

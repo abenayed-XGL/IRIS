@@ -1,0 +1,92 @@
+/*
+  homepage hero: the anechoic chamber in black and white (see _includes/hero-chamber.html)
+  the photo is already toned to the charcoal and silver of the wave banner
+*/
+.cine {
+  position: relative;
+  /* a little shorter than the screen, so the start of the page shows below and invites scrolling,
+     but kept between about 2.2:1 and 2.6:1 wide on computers and tablets, so the photo is framed
+     the same way on every screen shape (it is never taller than 46% or shorter than 38% of its width) */
+  height: clamp(max(520px, 38vw), 100svh - 250px, max(520px, 46vw));
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  text-align: center;
+  background: #121315;
+}
+
+/* phones: as tall as the screen allows, framed on the antenna and the beams */
+@media (max-width: 600px) {
+  .cine {
+    height: max(520px, 100svh - 250px);
+  }
+}
+/* the photo (images/chamber-hero*, full resolution, cropped to the front of the rack, the antenna, the
+   beams and the far wall) always fills the width on computers and tablets, so only a little of the top
+   and bottom varies */
+.cine-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.cine-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 44%;
+}
+
+@media (max-width: 600px) {
+  .cine-photo img {
+    object-position: 30% 0;
+  }
+}
+/* keep the top dark for the text and quiet the instrument rack on the left */
+.cine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(18, 18, 21, 0.82), rgba(18, 18, 21, 0.18) 45%, rgba(18, 18, 21, 0.18) 82%, rgba(18, 18, 21, 0.85)), linear-gradient(to right, rgba(18, 18, 21, 0.6), rgba(18, 18, 21, 0) 20%);
+}
+
+.cine .copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(56px, 11vh, 120px);
+  padding: 0 24px;
+}
+
+.cine h1 {
+  margin: 0 auto 18px;
+  max-width: 15em;
+  font-family: var(--title);
+  font-weight: var(--semi-bold);
+  font-size: clamp(32px, 4.2vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  text-wrap: balance;
+  color: #fff;
+  text-shadow: 0 1px 16px rgba(10, 10, 14, 0.7);
+}
+
+.cine .copy p {
+  margin: 0 auto;
+  max-width: 30em;
+  text-align: center;
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.45;
+  text-wrap: balance;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 12px rgba(10, 10, 14, 0.7);
+}
+
+/*# sourceMappingURL=hero-chamber.css.map */
