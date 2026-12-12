@@ -46,3 +46,26 @@
     padding: 14px 20px 20px;
   }
 }
+
+/* Profile pages: a link back to the Team page (_layouts/member.html), in the style of the card links */
+p.back-link {
+  margin: 0 0 28px;
+  text-align: left;
+}
+.back-link a {
+  font-weight: var(--semi-bold);
+  text-decoration: none;
+}
+.back-link a::before {
+  content: "\2190\00a0";
+  display: inline-block;
+  transition: transform var(--transition);
+}
+.back-link a:hover::before {
+  transform: translateX(-4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-link a::before {
+    transition: none;
+  }
+}

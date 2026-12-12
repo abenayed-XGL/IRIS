@@ -2,6 +2,9 @@
 layout: default
 ---
 
+{% comment %} a way back to the Team page from every profile {% endcomment %}
+<p class="back-link"><a href="{{ "team/" | relative_url }}">Back to Team</a></p>
+
 {% capture floatcontent %}
 
 {% include portrait.html lookup=page.slug %}
