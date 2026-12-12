@@ -3,49 +3,6 @@
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 }
 
-/* ---------- Research highlights: the site's cards with one of the lab's photos in place of the icon ---------- */
-.photo-cards[data-cols="3"] {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (max-width: 800px) {
-  .photo-cards[data-cols="3"] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.home-card.photo-card {
-  padding: 0;
-  overflow: hidden;
-}
-
-.photo-card picture {
-  display: block;
-  aspect-ratio: 4/3;
-  background: var(--light-gray);
-}
-
-.photo-card img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  border-radius: 0;
-  object-fit: cover;
-}
-
-.photo-card-text {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  padding: 22px 22px 24px;
-}
-
-.photo-card-text p {
-  margin-bottom: 0;
-}
-
 /* ---------- Site-wide polish (Dec 2026) ---------- */
 /* Venue names exactly as written ("Transactions on ... and ..."); the theme capitalised every word */
 .citation-publisher {
@@ -87,6 +44,18 @@
   .citation-text {
     padding: 14px 20px 20px;
   }
+}
+/* Profile pages: a link back to the Team page (_layouts/member.html), the same bare button as the
+   profile's own links (Home Page, Google Scholar, ORCID), aligned to the left above the photo */
+.back-link {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 0 20px;
+}
+
+.back-link .button {
+  /* the button's own padding would push it in from the text edge; line the arrow up with the text */
+  margin-left: -5px;
 }
 
 /*# sourceMappingURL=pages.css.map */
