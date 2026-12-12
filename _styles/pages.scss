@@ -6,19 +6,23 @@
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 }
 
-/* ---------- Photo cards (Facilities, Research highlights): the site's cards with one of the lab's photos
-   in place of the icon ---------- */
+/* ---------- Research highlights: the site's cards with one of the lab's photos in place of the icon ---------- */
+.photo-cards[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 800px) {
+  .photo-cards[data-cols="3"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .home-card.photo-card {
   padding: 0;
   overflow: hidden;
 }
 .photo-card picture {
   display: block;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   background: var(--light-gray);
-}
-.photo-cards[data-ratio="wide"] .photo-card picture {
-  aspect-ratio: 16 / 9;
 }
 .photo-card img {
   display: block;
@@ -34,7 +38,7 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  padding: 24px 24px 26px;
+  padding: 22px 22px 24px;
 }
 .photo-card-text p {
   margin-bottom: 0;
