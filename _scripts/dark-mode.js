@@ -1,25 +1,14 @@
 /*
-  manages light/dark mode.
+  The site is light only: the dark-mode switch was removed in December 2026. Pages keep
+  data-dark="false", which the styles rely on. A choice saved by the old switch is cleared, so
+  visitors who had turned dark mode on also get the light site.
 */
 
 {
-  // immediately load saved (or default) mode before page renders
-  document.documentElement.dataset.dark =
-    window.localStorage.getItem("dark-mode") ?? "false";
-
-  const onLoad = () => {
-    // update toggle button to match loaded mode
-    document.querySelector(".dark-toggle").checked =
-      document.documentElement.dataset.dark === "true";
-  };
-
-  // after page loads
-  window.addEventListener("load", onLoad);
-
-  // when user toggles mode button
-  window.onDarkToggleChange = (event) => {
-    const value = event.target.checked;
-    document.documentElement.dataset.dark = value;
-    window.localStorage.setItem("dark-mode", value);
-  };
+  document.documentElement.dataset.dark = "false";
+  try {
+    window.localStorage.removeItem("dark-mode");
+  } catch (error) {
+    // storage can be blocked (private browsing); nothing to clear then
+  }
 }
