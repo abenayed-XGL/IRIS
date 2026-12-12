@@ -7,7 +7,7 @@
   screen (1000, 1600 or 2267 px wide); older browsers get the JPEG.
 {% endcomment %}
 {% assign photo = page.hero-image | default: "images/chamber-hero.jpg" %}
-<section class="cine">
+<section class="cine" aria-labelledby="hero-title">
   <picture class="cine-photo" aria-hidden="true">
     {% unless page.hero-image %}
       {% assign stem = photo | remove: ".jpg" %}
@@ -20,7 +20,7 @@
     <img src="{{ photo | relative_url }}" alt="" fetchpriority="high">
   </picture>
   <div class="copy">
-    <h1>{{ site.title }}</h1>
+    <h1 id="hero-title">{{ site.title }}</h1>
     {% if page.hero-text %}<p>{{ page.hero-text }}</p>{% endif %}
   </div>
 </section>

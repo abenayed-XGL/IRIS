@@ -43,3 +43,44 @@
 .photo-card-text p {
   margin-bottom: 0;
 }
+
+/* ---------- Site-wide polish (Dec 2026) ---------- */
+
+/* Venue names exactly as written ("Transactions on ... and ..."); the theme capitalised every word */
+.citation-publisher {
+  text-transform: none;
+}
+
+/* Light mode: blue text in a deeper shade of the site blue that meets the 4.5:1 contrast minimum for
+   text (the site blue itself is 3.3:1 on white). Icons and accents keep the site blue. */
+:where([data-dark="false"]) main a {
+  color: #0677ad;
+}
+[data-dark="false"] .home-card-link,
+[data-dark="false"] .home-card-eyebrow,
+[data-dark="false"] .button[data-style="bare"] {
+  color: #0677ad;
+}
+[data-dark="false"] .button:not([data-style="bare"]) {
+  background: #0677ad;
+}
+[data-dark="false"] .button:not([data-style="bare"]):hover {
+  background: var(--text);
+}
+
+/* Phones: two-by-two publication counters, and smaller venue badges so the publication and patent
+   lists are shorter to scroll */
+@media (max-width: 600px) {
+  .pub-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+@container (max-width: 560px) {
+  .citation-image {
+    height: 124px;
+  }
+  .citation-text {
+    padding: 14px 20px 20px;
+  }
+}

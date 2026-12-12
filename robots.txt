@@ -1,0 +1,5 @@
+User-agent: *
+# pull-request previews are published under /preview/; keep them out of search results
+Disallow: /preview/
+
+Sitemap: https://iris-lab.org/sitemap.xml
