@@ -8,9 +8,7 @@ hero-text: Physical-layer technologies for next-generation wireless and satellit
 
 ## Our Mission
 
-The Intelligent Radio and Integrated Systems (IRIS) Laboratory at HKUST develops enabling physical-layer technologies for next-generation wireless and satellite communications.
-
-Our research advances RF circuits and systems, antenna arrays, signal processing, and test and measurement through hardware-aware, system-level design, with the goal of enabling practical, high-performance communication systems.
+The IRIS Laboratory at HKUST develops physical-layer technologies for next-generation wireless and satellite communications, from RF circuits and antenna arrays to the signal processing and measurement methods that make them perform as one system.
 
 ## Highlights
 
@@ -19,19 +17,19 @@ Our research advances RF circuits and systems, antenna arrays, signal processing
   <a class="home-card" href="{{ "research" | relative_url }}">
     <div class="home-card-icon"><span style="--icon: url('{{ "images/research.svg?v=2" | relative_url }}')"></span></div>
     <h3>Our Research</h3>
-    <p>Explore our work on physical-layer technologies for next-generation wireless and satellite communications, spanning RF front ends, antenna arrays, digital signal processing, and test and measurement.</p>
+    <p>RF circuits, antenna arrays, signal processing, and test and measurement, studied together.</p>
     <span class="home-card-link">See our research</span>
   </a>
   <a class="home-card" href="{{ "team" | relative_url }}">
     <div class="home-card-icon"><span style="--icon: url('{{ "images/team.svg?v=2" | relative_url }}')"></span></div>
     <h3>Our Team</h3>
-    <p>Our members develop a strong system-level understanding of RF technologies and gain hands-on experience that prepares them for careers in academia and industry.</p>
+    <p>Led by Prof. Ahmed Ben Ayed in HKUST's Department of Electronic and Computer Engineering.</p>
     <span class="home-card-link">Meet our team</span>
   </a>
   <a class="home-card" href="{{ "opportunities" | relative_url }}">
     <div class="home-card-icon"><span style="--icon: url('{{ "images/join.svg?v=2" | relative_url }}')"></span></div>
     <h3>Opportunities</h3>
-    <p>Join a growing research group working at the forefront of next-generation RF systems. IRIS welcomes undergraduate students, prospective postgraduate researchers, and collaborators from academia and industry.</p>
+    <p>Openings for postgraduate students and undergraduate researchers, and how to apply.</p>
     <span class="home-card-link">Join us</span>
   </a>
 </div>
@@ -43,6 +41,4 @@ IRIS brings together RF circuit design, antenna engineering, signal processing, 
 Our work combines analytical modeling, circuit and electromagnetic design, signal processing, hardware prototyping, and experimental validation.
 
 ## Training the Next Generation
-IRIS is committed to educating the next generation of researchers and engineers for leadership in academia and industry.
-
-At IRIS, team members engage in the full research cycle, from theory and design to prototyping and experimental validation. This experience equips graduates with deep technical expertise, strong experimental capability, and a system-level understanding of advanced communication systems.
+Students at IRIS take their projects from analysis and design through to measurement, working across RF hardware and signal processing rather than in only one of them.

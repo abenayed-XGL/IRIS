@@ -5,7 +5,7 @@ nav:
 ---
 
 # {% include icon.html icon="fa-solid fa-book" %} Publications
-Research by members of the Intelligent Radio and Integrated Systems (IRIS) Laboratory is disseminated through top-tier international conferences and journals in RF and microwave engineering. These include leading venues such as the IEEE International Microwave Symposium (IMS), the European Microwave Conference (EuMC), and the IEEE Transactions on Microwave Theory and Techniques (T-MTT), among others.
+Our work is published in IEEE journals such as the Transactions on Microwave Theory and Techniques (T-MTT) and presented at conferences such as the IEEE International Microwave Symposium (IMS).
 
 {% include publication-stats.html %}
 
