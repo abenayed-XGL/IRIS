@@ -8,9 +8,7 @@ hero-text: Physical-layer technologies for next-generation wireless and satellit
 
 ## Our Mission
 
-The IRIS Laboratory at HKUST develops physical-layer technologies for next-generation wireless and satellite communications, from RF circuits and antenna arrays to the signal processing and measurement methods that make them perform as one system.
-
-Our work targets the hardware effects that limit real radios: power amplifiers and frequency multipliers that distort wideband signals, large antenna arrays whose channels drift out of calibration, and test equipment that cannot keep up with the bandwidths of new systems. We model these effects, correct them in signal processing, and verify every result by measurement on real hardware.
+IRIS develops physical-layer technologies for next-generation wireless and satellite communications. Our focus is the radio itself: the power amplifiers, frequency converters and antenna arrays whose imperfections set the limits of a system, and the signal processing that compensates for them.
 
 ## Highlights
 
@@ -19,19 +17,19 @@ Our work targets the hardware effects that limit real radios: power amplifiers a
   <a class="home-card" href="{{ "research" | relative_url }}">
     <div class="home-card-icon"><span style="--icon: url('{{ "images/research.svg?v=2" | relative_url }}')"></span></div>
     <h3>Our Research</h3>
-    <p>Four connected areas: hardware-aware signal processing, large-scale antenna arrays, RF front ends, and test and measurement.</p>
+    <p>Our four research areas and how they connect.</p>
     <span class="home-card-link">See our research</span>
   </a>
   <a class="home-card" href="{{ "team" | relative_url }}">
     <div class="home-card-icon"><span style="--icon: url('{{ "images/team.svg?v=2" | relative_url }}')"></span></div>
     <h3>Our Team</h3>
-    <p>Led by Prof. Ahmed Ben Ayed in HKUST's Department of Electronic and Computer Engineering. Meet the members of the lab and their research.</p>
+    <p>Prof. Ahmed Ben Ayed and the members of the lab.</p>
     <span class="home-card-link">Meet our team</span>
   </a>
   <a class="home-card" href="{{ "opportunities" | relative_url }}">
     <div class="home-card-icon"><span style="--icon: url('{{ "images/join.svg?v=2" | relative_url }}')"></span></div>
     <h3>Opportunities</h3>
-    <p>Postgraduate positions and undergraduate research projects, the background each one calls for, and how to apply.</p>
+    <p>Open positions for postgraduate and undergraduate students, and how to apply.</p>
     <span class="home-card-link">Join us</span>
   </a>
 </div>
@@ -43,10 +41,8 @@ IRIS brings together RF circuit design, antenna engineering, signal processing, 
 Our work combines analytical modeling, circuit and electromagnetic design, signal processing, hardware prototyping, and experimental validation.
 
 ## Training the Next Generation
-Students at IRIS take their projects from analysis and design through to measurement, working across RF hardware and signal processing rather than in only one of them. They design and build their own prototypes, test them in the lab, including over the air in its anechoic chamber, and publish their results in IEEE journals and conferences such as T-MTT and IMS.
-
-Students work closely with the PI throughout. They leave with a combination that both industry and academia look for: RF and antenna design, signal processing written for real hardware, and careful measurement.
+Each student owns a project end to end. A typical thesis involves designing a circuit, antenna or algorithm, building a prototype, and measuring it in the lab, often over the air in our anechoic chamber. Students work directly with the PI and publish their work in the main IEEE journals and conferences of the field.
 
 ## Working with Industry
 
-Our research addresses problems that companies face when building wireless and satellite systems: linearizing power amplifiers and transmitters, calibrating and testing antenna arrays, and generating and measuring wideband signals. We welcome joint research projects, visits to the lab, and discussions of specific technical challenges. To discuss a collaboration, please [contact us](/contact).
+Many of the questions we work on come up when wireless and satellite hardware moves from design to product, such as how to linearize a power amplifier over a wide bandwidth or how to calibrate a large array once it is deployed. We are open to joint research projects and welcome visits from companies working on similar problems. Please get in touch through our [contact page](/contact).

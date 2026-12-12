@@ -5,7 +5,7 @@ nav:
 ---
 
 # {% include icon.html icon="fa-solid fa-book" %} Publications
-Our work is published in IEEE journals such as the Transactions on Microwave Theory and Techniques (T-MTT) and presented at conferences such as the IEEE International Microwave Symposium (IMS). Use the search box below to find papers by topic, author or venue.
+Our work appears in IEEE journals and conferences on microwave engineering, including the IEEE Transactions on Microwave Theory and Techniques (T-MTT) and the International Microwave Symposium (IMS).
 
 {% include publication-stats.html %}
 
