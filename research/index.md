@@ -41,21 +41,21 @@ Research at the Intelligent Radio and Integrated Systems (IRIS) Laboratory focus
     <picture><source type="image/webp" srcset="{{ "images/research/pa-system-640.webp" | relative_url }} 640w, {{ "images/research/pa-system-1000.webp" | relative_url }} 1000w" sizes="(max-width: 800px) calc(100vw - 40px), 320px"><img src="{{ "images/research/pa-system.jpg" | relative_url }}" alt="The four-channel power amplifier system under test" width="1000" height="750" loading="lazy" decoding="async"></picture>
     <div class="photo-card-text">
       <h3>MIMO power amplifier system</h3>
-      <p>A four-channel power amplifier system for MIMO transmitters.</p>
+      <p>Four power amplifier channels in a single unit, operated together as a MIMO transmitter for linearization and calibration experiments under wideband signals.</p>
     </div>
   </div>
   <div class="home-card photo-card">
     <picture><source type="image/webp" srcset="{{ "images/research/load-pull-640.webp" | relative_url }} 640w, {{ "images/research/load-pull-1000.webp" | relative_url }} 1000w" sizes="(max-width: 800px) calc(100vw - 40px), 320px"><img src="{{ "images/research/load-pull.jpg" | relative_url }}" alt="The wideband active load-pull setup, seen from above" width="1000" height="750" loading="lazy" decoding="async"></picture>
     <div class="photo-card-text">
       <h3>Wideband active load-pull</h3>
-      <p>Active load-pull characterization of devices under wideband signals.</p>
+      <p>Characterizes power devices under wideband modulated signals, with the load impedance set actively across the signal&rsquo;s bandwidth rather than at a single frequency.</p>
     </div>
   </div>
   <div class="home-card photo-card">
     <picture><source type="image/webp" srcset="{{ "images/research/chamber-640.webp" | relative_url }} 640w, {{ "images/research/chamber-1000.webp" | relative_url }} 1000w" sizes="(max-width: 800px) calc(100vw - 40px), 320px"><img src="{{ "images/research/chamber.jpg" | relative_url }}" alt="The MIMO over-the-air setup in the lab's anechoic chamber" width="1000" height="750" loading="lazy" decoding="async"></picture>
     <div class="photo-card-text">
       <h3>MIMO over-the-air testing</h3>
-      <p>A four-channel MIMO setup in the lab's anechoic chamber, with 2&nbsp;GHz of bandwidth per channel in transmit and receive.</p>
+      <p>A four-channel transmit and receive testbed in the lab's anechoic chamber, with 2&nbsp;GHz of bandwidth per channel, for measuring multi-antenna transmitters over the air. With our own methods, the same hardware also works as a single source with up to 8&nbsp;GHz of bandwidth, and analyzes signals up to 18&nbsp;GHz.</p>
     </div>
   </div>
 </div>
