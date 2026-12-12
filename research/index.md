@@ -34,6 +34,25 @@ Research at the Intelligent Radio and Integrated Systems (IRIS) Laboratory focus
   </div>
 </div>
 
+## Research Highlights
+
+<div class="home-cards photo-cards" data-cols="2" data-ratio="wide">
+  <div class="home-card photo-card">
+    <picture><source type="image/webp" srcset="{{ "images/research/pa-system-600.webp" | relative_url }} 600w, {{ "images/research/pa-system-1000.webp" | relative_url }} 1000w, {{ "images/research/pa-system-1618.webp" | relative_url }} 1618w" sizes="(max-width: 700px) calc(100vw - 40px), 490px"><img src="{{ "images/research/pa-system.jpg" | relative_url }}" alt="The four-channel power amplifier system under test" width="1000" height="562" loading="lazy" decoding="async"></picture>
+    <div class="photo-card-text">
+      <h3>MIMO power amplifier system</h3>
+      <p>A four-channel power amplifier system for MIMO transmitters.</p>
+    </div>
+  </div>
+  <div class="home-card photo-card">
+    <picture><source type="image/webp" srcset="{{ "images/research/load-pull-600.webp" | relative_url }} 600w, {{ "images/research/load-pull-1000.webp" | relative_url }} 1000w, {{ "images/research/load-pull-1720.webp" | relative_url }} 1720w" sizes="(max-width: 700px) calc(100vw - 40px), 490px"><img src="{{ "images/research/load-pull.jpg" | relative_url }}" alt="The wideband active load-pull setup, seen from above" width="1000" height="563" loading="lazy" decoding="async"></picture>
+    <div class="photo-card-text">
+      <h3>Wideband active load-pull</h3>
+      <p>Active load-pull characterization of devices under wideband signals.</p>
+    </div>
+  </div>
+</div>
+
 ## Research Training
 
 At IRIS, students and researchers engage in cutting-edge, industry-focused research using state-of-the-art design tools and equipment, developing the theoretical and practical skills needed to thrive in academia or industry.

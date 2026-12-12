@@ -6,156 +6,36 @@
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 }
 
-/* ---------- Facilities page (facilities/index.md): a short introduction, then each capability with a
-   large heading, one line and one of the lab's own photos, on black ---------- */
-section.background:has(> .fac) {
-  background: #000;
-}
-.fac {
-  --fac-text: #f5f5f7;
-  --fac-muted: #a1a1a6;
-  --fac-radius: 28px;
-  background: #000;
-  color: var(--fac-text);
-  text-align: center;
-  padding: 0 24px clamp(96px, 11vw, 150px);
-}
-.fac :where(h1, h2) {
-  margin: 0;
+/* ---------- Photo cards (Facilities, Research highlights): the site's cards with one of the lab's photos
+   in place of the icon ---------- */
+.home-card.photo-card {
   padding: 0;
-  border: 0;
-  color: var(--fac-text);
-  font-weight: 600;
-  text-align: center;
-  text-transform: none;
-  text-wrap: balance;
+  overflow: hidden;
 }
-.fac p {
-  text-align: center;
-  text-wrap: balance;
+.photo-card picture {
+  display: block;
+  aspect-ratio: 4 / 5;
+  background: var(--light-gray);
 }
-.fac img {
+.photo-cards[data-ratio="wide"] .photo-card picture {
+  aspect-ratio: 16 / 9;
+}
+.photo-card img {
   display: block;
   width: 100%;
   height: 100%;
   max-width: none;
   max-height: none;
+  margin: 0;
+  border-radius: 0;
   object-fit: cover;
 }
-.fac picture {
-  display: block;
-  height: 100%;
+.photo-card-text {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 24px 24px 26px;
 }
-.fac .nw {
-  white-space: nowrap;
-}
-
-/* opening: the title and the introduction */
-.fac-intro {
-  max-width: 900px;
-  margin: 0 auto;
-  padding-top: clamp(64px, 8vw, 112px);
-}
-.fac-intro h1 {
-  font-size: clamp(3.4rem, 8.5vw, 7.25rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
-.fac-intro p {
-  margin: clamp(24px, 3vw, 36px) auto 0;
-  color: var(--fac-muted);
-  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
-  font-weight: 500;
-  line-height: 1.32;
-  letter-spacing: -0.005em;
-}
-
-/* each capability */
-.fac-chapter {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding-top: clamp(96px, 12vw, 168px);
-}
-.fac-intro + .fac-chapter {
-  padding-top: clamp(80px, 9vw, 128px);
-}
-.fac-head {
-  max-width: 980px;
-  margin: 0 auto clamp(40px, 5vw, 64px);
-}
-.fac-head h2 {
-  font-size: clamp(2.25rem, 5vw, 4rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-}
-.fac-head p {
-  max-width: 36em;
-  margin: 18px auto 0;
-  color: var(--fac-muted);
-  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
-  font-weight: 500;
-  line-height: 1.4;
-}
-.fac-tile {
-  overflow: hidden;
-  border-radius: var(--fac-radius);
-  background: #161617;
-}
-.fac-chamber {
-  aspect-ratio: 16 / 9;
-}
-.fac-chamber img {
-  object-position: 50% 62%;
-}
-.fac-bench {
-  aspect-ratio: 2.2;
-}
-.fac-top {
-  aspect-ratio: 1.6;
-}
-
-/* closing */
-.fac-visit {
-  padding-top: clamp(96px, 11vw, 150px);
-}
-.fac-visit a {
-  display: inline-block;
-  padding: 13px 26px;
-  border-radius: 999px;
-  background: #0a74c4;
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background var(--transition);
-}
-.fac-visit a:hover {
-  background: #0866ad;
-}
-.fac-visit a:focus-visible {
-  outline: 2px solid #7dd3fc;
-  outline-offset: 3px;
-}
-
-@media (max-width: 734px) {
-  .fac {
-    --fac-radius: 20px;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-  .fac-chapter {
-    padding-top: 88px;
-  }
-  .fac-chamber {
-    aspect-ratio: 1.1;
-  }
-  .fac-chamber img {
-    object-position: 38% 60%;
-  }
-  .fac-bench {
-    aspect-ratio: 1.5;
-  }
-  .fac-top {
-    aspect-ratio: 1.2;
-  }
+.photo-card-text p {
+  margin-bottom: 0;
 }
